@@ -15,7 +15,7 @@ checked; any line marked "paraphrase" is the pack's own wording, not a quote. Th
 |---|---|
 | YouTube | [platforms/youtube.md](platforms/youtube.md) |
 | TikTok | [platforms/tiktok.md](platforms/tiktok.md) |
-| Facebook, Instagram, Threads (labels for all three; unoriginal content for Facebook only) | [platforms/meta.md](platforms/meta.md) |
+| Facebook, Instagram, Threads (labels and ads for all three; unoriginal content for Facebook and Instagram) | [platforms/meta.md](platforms/meta.md) |
 | X | [platforms/x.md](platforms/x.md) |
 
 Read only the files for the platforms in question. To refresh them, follow [REFRESH.md](REFRESH.md).
@@ -24,9 +24,11 @@ Read only the files for the platforms in question. To refresh them, follow [REFR
 
 | Moment | Look for |
 |---|---|
-| Choosing a format or series for AI-assisted content | youtube.md 1 to 3, tiktok.md 4, meta.md 3, x.md 2 and 3 |
-| Writing a script with an AI voice or AI presenter | youtube.md 4 (AI personas on health, legal, finance, politics) and the disclosure sections |
-| Making visuals of real people, places or events | youtube.md 5, tiktok.md 1 and 3, meta.md 1, x.md 1 |
+| Choosing a format or series for AI-assisted content | youtube.md 1 to 3, tiktok.md 4 and 5, meta.md 4 and 5, x.md 2 and 3 |
+| Writing a script with an AI voice or AI presenter | youtube.md 4 (AI personas on health, legal, finance, politics), meta.md 2 (accounts featuring an AI-generated person) and the disclosure sections |
+| Making visuals of real people, places or events | youtube.md 5 and 11, tiktok.md 1, 3 and 6, meta.md 1 and 6, x.md 1 |
+| Running ads with AI images | meta.md 7 |
+| Planning to earn money | youtube.md 10 (YPP thresholds), tiktok.md 5 (Creator Rewards), meta.md 4 and 5, x.md 3 to 5 |
 | Before publishing | the disclosure section of each target platform; the checklist below |
 | A monetization suspension or appeal | youtube.md 8 and 9; never advise getting around enforcement |
 
@@ -35,14 +37,20 @@ Read only the files for the platforms in question. To refresh them, follow [REFR
 For each target platform, answer from its file and cite the section:
 
 1. Does the content show a realistic person, place, event, voice or audio made or changed with AI? Then disclose
-   it where the platform requires or offers a label (youtube.md 5, tiktok.md 1, meta.md 1). The pack documents no
-   general creator AI-label tool on X (x.md 4).
-2. Is it made from a template, near-identical to earlier posts, or mostly someone else's material? Then it is at
+   it where the platform requires or offers a label (youtube.md 5, tiktok.md 1, meta.md 1). Cartoons, animation
+   and other clearly non-realistic content do not need a label on YouTube or Meta; TikTok encourages one. The pack
+   documents no general creator AI-label tool on X (x.md 4); AI video of armed conflict must be disclosed there
+   (x.md 4 and 5).
+2. Does the account regularly feature the same AI-generated person? Meta requires an account label (meta.md 2).
+3. Is it made from a template, near-identical to earlier posts, or mostly someone else's material? Then it is at
    risk of losing monetization or reach, even when labelled.
-3. Does an AI persona give health, legal, financial or political information? YouTube does not monetize it
+4. Does an AI persona give health, legal, financial or political information? YouTube does not monetize it
    (youtube.md 4).
-4. Does it use a minor's likeness, a private adult's likeness without permission, a fake crisis or a fake
-   authority? TikTok bans these even when labelled (tiktok.md 3); other platforms restrict misleading media too.
+5. Does it use a minor's likeness, a private adult's likeness without permission, a fake crisis or a fake
+   authority? TikTok bans these even when labelled (tiktok.md 3); other platforms restrict misleading media too (meta.md 6,
+   x.md 1).
+6. Is it posted or scheduled by automation? X needs written approval for AI reply bots and bars scripting its
+   website (x.md 6); TikTok bans automation that bypasses its systems (tiktok.md 4).
 
 ## Rules for answering
 

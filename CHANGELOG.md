@@ -23,6 +23,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   guidelines, Instagram photos and carousels (30 April 2026). X: Original Content Rewards eligibility and the
   armed-conflict rule, Creator Monetization Standards, AI reply bots need approval. YouTube: automatic AI labels,
   Shorts Creator Pool threshold, likeness detection.
+- Meta sections 6 (removed or restricted AI content) and 7 (AI info label on ads). Skill: the reading guide and
+  publish checklist cover the new sections (account labels, ads, earning money, automation). README: a "Do I
+  need an AI label?" table per platform.
 - `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
 - Every pull request, Dependabot's included, needs the maintainer's approval and passing checks to merge.
 - Security checks: links only to each platform's own sites; no HTML, comments or invisible characters in

@@ -78,6 +78,29 @@ Checked: 2026-12-03
   more identical pieces of content on Instagram, we will only recommend the original one." Content "narrated with a
   new voiceover" or materially edited is not replaced.
 
+## 6. AI content that is removed or restricted
+
+Source: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media
+Checked: 2026-12-03
+
+- "we remove content that violates our policies whether it was created by AI or a person."
+- Outside the United States, fact-checkers can rate content "Altered"; Meta then reduces its distribution and adds
+  a label. In the United States, Community Notes can add context.
+- A manipulated-media label (or an ad rejection) applies to realistic AI media that "creates a particularly high
+  risk of materially deceiving the public on a matter of public importance."
+
+## 7. AI in ads
+
+Source: https://www.meta.com/help/artificial-intelligence/355108217670024/
+Checked: 2026-12-03
+
+- Ads use an "AI info" label, not the organic "AI content" label. It covers ad images made with Meta's generative
+  AI features or "created or edited using third-party AI tools".
+- "Significant edits include background generation and image generation." No label for "minor changes or
+  enhancements such as image resizing or colour correction".
+- "For ads about social issues, elections or politics, advertisers are already required to disclose if the image,
+  video or audio are created or edited with AI."
+
 ## Not covered yet
 
 - Threads: no official page on monetization or unoriginal content was found on 2026-12-03.
@@ -89,4 +112,5 @@ Checked: 2026-12-03
 - 2026-12-03: first version.
 - 2026-12-03: full live audit. Sections 1 and 2 now quote the Transparency Center page updated 2 December 2026
   (recommendation penalty, account labels for AI-generated people); Facebook rules from the original content
-  guidelines and the March 2026 update; Instagram section added (photos and carousels from 30 April 2026).
+  guidelines and the March 2026 update; Instagram section added (photos and carousels from 30 April 2026); sections 6 (removed or restricted AI
+  content) and 7 (AI info label on ads) added.
