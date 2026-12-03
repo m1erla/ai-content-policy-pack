@@ -149,6 +149,7 @@ skills/ai-content-policy/
   platforms/               youtube.md, tiktok.md, meta.md, x.md
 tools/
   check_freshness.py       source, date and quote-length checker (no dependencies)
+  check_pr.py              pull request check: changed sections re-checked and logged
   render_assets.py         renders the dark and light banners and the social preview
 tests/                     unittest suite for the checker
 ```

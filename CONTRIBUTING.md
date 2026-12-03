@@ -19,6 +19,17 @@ The checker and tests need Python 3.11 or newer and nothing else.
 4. Add a dated line to the file's change log and to `CHANGELOG.md`.
 5. Run `python tools/check_freshness.py` and `python -m unittest discover -s tests` before opening a pull request.
 
+## How pull requests are reviewed
+
+- CI runs the tests and the checker on Python 3.11 and 3.15, and `tools/check_pr.py`: every section you change
+  needs a `Checked:` date later than before and at most 14 days old, plus a new line in the file's change log and
+  in `CHANGELOG.md`. Run it yourself with `python tools/check_pr.py --base origin/main`.
+- A pull request merges only when those checks pass and every review conversation is resolved.
+- The maintainer then opens each changed section's `Source:` link and compares the quote with the live page. A
+  quote that is not on the page, a source that is not the platform's own, or wording that changes the rule's
+  meaning is sent back. Tooling cannot check this part, so please paste the exact sentence you quoted in the pull
+  request description.
+
 A new platform gets its own file in `skills/ai-content-policy/platforms/` and a row in `SKILL.md`'s file table.
 
 After a refresh, also update the `rules_checked` badge and the "Last checked" column in `README.md`.

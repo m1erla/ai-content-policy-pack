@@ -12,6 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Code of Conduct points to Contributor Covenant 3.0.
 - Marketplace entry has a category and tags for catalog search.
 
+### Added
+
+- `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
+- Dependabot updates to the CI actions merge on their own once checks pass.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
