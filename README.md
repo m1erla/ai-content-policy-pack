@@ -107,10 +107,10 @@ agent runs per target platform.
 
 | Platform | Labels and disclosure | Monetization and reach | Not allowed at all | Last checked |
 |---|---|---|---|---|
-| [YouTube](skills/ai-content-policy/platforms/youtube.md) | ✅ Yes (§5) | ✅ Yes: repetitive, reused, shocking, AI personas (§1 to 4); YPP thresholds and 2027 changes (§10) | ✅ Yes: spam, mass-production (§6) | 2026-12-03 |
-| [TikTok](skills/ai-content-policy/platforms/tiktok.md) | ✅ Yes, incl. C2PA auto labels (§1, 2) | 🟡 Partial: For You only (§4) | ✅ Yes (§3) | 2026-12-03 |
-| [Meta](skills/ai-content-policy/platforms/meta.md): Facebook, Instagram, Threads | ✅ Yes (§1, 2) | 🟡 Partial: Facebook only (§3) | ⬜ Not covered | 2026-12-03 |
-| [X](skills/ai-content-policy/platforms/x.md) | 🟡 Partial: conflict video, ended programme (§4) | ✅ Yes: Original Content Rewards (§3) | ✅ Yes: misleading media (§1) | 2026-12-03 |
+| [YouTube](skills/ai-content-policy/platforms/youtube.md) | ✅ Yes, incl. auto labels (§5); likeness detection (§11) | ✅ Yes: repetitive, reused, shocking, AI personas (§1 to 4); YPP thresholds and 2027 changes (§10) | ✅ Yes: spam, mass-production (§6) | 2026-12-03 |
+| [TikTok](skills/ai-content-policy/platforms/tiktok.md) | ✅ Yes, incl. C2PA auto labels (§1, 2); Likeness Detection (§6) | ✅ Yes: For You and Creator Rewards (§4, 5) | ✅ Yes (§3, 4) | 2026-12-03 |
+| [Meta](skills/ai-content-policy/platforms/meta.md): Facebook, Instagram, Threads | ✅ Yes, incl. AI-person accounts (§1 to 3) | 🟡 Partial: Facebook and Instagram (§4, 5); not Threads | ⬜ Not covered | 2026-12-03 |
+| [X](skills/ai-content-policy/platforms/x.md) | 🟡 Partial: armed-conflict video only (§4, 5) | ✅ Yes: Original Content Rewards (§3) | ✅ Yes: misleading media, automation (§1, 6) | 2026-12-03 |
 
 Not covered yet: TikTok Creator Rewards, Instagram and Threads originality, Pinterest, LinkedIn, Spotify, Twitch.
 [Help add them.](https://github.com/m1erla/ai-content-policy-pack/issues/new?template=new-platform.yml)

@@ -17,6 +17,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - YouTube section 10: YPP entry thresholds rise to 8,000 qualified watch hours (or 20M Shorts views) for new
   creators from 1 February 2027; updated terms due by 31 January 2027; new activity rule. Checked on the live page
   2026-12-03.
+- Full live audit of all four platforms on 2026-12-03. TikTok: new URLs (old ones redirect), Creator Rewards
+  originality rules, Likeness Detection. Meta: the Transparency Center rules of 2 December 2026 (undisclosed AI
+  loses recommendations; accounts featuring an AI-generated person need a label), Facebook original content
+  guidelines, Instagram photos and carousels (30 April 2026). X: Original Content Rewards eligibility and the
+  armed-conflict rule, Creator Monetization Standards, AI reply bots need approval. YouTube: automatic AI labels,
+  Shorts Creator Pool threshold, likeness detection.
 - `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
 - Every pull request, Dependabot's included, needs the maintainer's approval and passing checks to merge.
 - Security checks: links only to each platform's own sites; no HTML, comments or invisible characters in

@@ -76,7 +76,12 @@ Checked: 2026-12-03
 - "Disclosing AI content alone won't limit a video's audience or impact its eligibility to earn money."
 - Not disclosing can bring "penalties from YouTube, including removal of content or suspension from the YouTube
   Partner Program".
-- YouTube may label content itself, for example when it "contains C2PA metadata".
+- YouTube may label content itself: content made with its GenAI tools, content that "contains C2PA metadata", and
+  content its systems detect is AI generated or altered. Studio sends a notification when a label is applied.
+- Labels on content made with YouTube's AI tools, with C2PA metadata, or applied after manual review "can not be
+  adjusted".
+- "Creators who consistently choose not to disclose this information may be subject to manual application of a
+  label".
 
 ## 6. Spam and automated mass-production (Community Guidelines)
 
@@ -136,10 +141,23 @@ Checked: 2026-12-03
   days, 1 million qualified Shorts views in the last 90 days, or 2 long-form videos or 5 Shorts every 90 days.
 - "There are no changes to the eligibility requirements for fan funding, YouTube Creator Partnerships, or YouTube
   Shopping."
+- Shorts: "To earn each month from the Shorts Creator Pool, creators will now need to maintain 10M qualified Shorts
+  views over the last 90 days." Missing it does not remove a channel from YPP.
 - Until then the overview page (https://support.google.com/youtube/answer/72851) still lists "1,000 subscribers
   with 4,000 qualified watch hours in the last 12 months".
 - Not stated on either page: which threshold applies to an application made before 1 February 2027 but reviewed
   after it, or to a suspended channel that reapplies.
+
+## 11. Likeness detection (AI copies of a creator's face)
+
+Source: https://support.google.com/youtube/answer/16440338
+Checked: 2026-12-03
+
+- "Likeness detection helps creators find content on YouTube where their face appears to be altered or generated
+  by AI." Creators can then review it and request removal.
+- Set up by a Channel Owner or Manager who is over 18.
+- "YouTube will not remove all content." Requests are weighed, "including whether the content is parody or
+  satire."
 
 ## Change log
 
@@ -149,3 +167,5 @@ Checked: 2026-12-03
   windows).
 - 2026-12-03: section 10 added (YPP entry thresholds rise to 8,000 watch hours or 20M Shorts views from 1 February
   2027 for new creators; updated terms due by 31 January 2027; new activity rule), from the live page.
+- 2026-12-03: full live audit. Section 5 gained automatic labels and labels that cannot be adjusted; section 10
+  the Shorts Creator Pool threshold; section 11 (likeness detection) added.

@@ -1,53 +1,92 @@
 # Meta (Facebook, Instagram, Threads): AI labels and unoriginal content
 
-Short quotes from Meta's Help Centre and creator blog. Each section names its source and the day it was last
-checked against the live page. Meta's pages are the authority, not this file.
+Short quotes from Meta's Help Centre, Transparency Center, newsroom and creator blogs. Each section names its source
+and the day it was last checked against the live page. Meta's pages are the authority, not this file.
 
 Last refresh: 2026-12-03
 
 ## 1. When an AI label is required
 
-Source: https://www.meta.com/help/artificial-intelligence/1783222608822690/
+Source: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media
 Checked: 2026-12-03
 
-- Meta "may require an AI label when content has a photorealistic image or video, or realistic-sounding audio that
-  was digitally created, modified or altered with AI."
-- "There may be penalties for realistic AI-generated content shared without a label when it is required."
-- Examples that need a label: "A realistic-looking video of an AI-generated person talking"; "An audio file of two
-  people talking that sounds like a real phone call".
-- Examples that do not: "Image of a person that looks like hand-drawn art, animation or a painting"; "Content with
-  minor edits, such as background blurring, beauty filters or colour correction".
+- Page "UPDATED DEC 2, 2026". Covers Facebook, Instagram and Threads.
+- "We require people to disclose when they post organic content containing a photorealistic image or video, or
+  realistic-sounding audio, that was digitally created or materially edited using AI."
+- "Creators do not need to disclose non-photorealistic content, such as cartoons, digital art, animations, or
+  content with obvious creative effects."
+- Needs disclosure, for example: "A realistic-looking video of an AI-generated person talking"; "An AI-generated
+  video of a singer performing".
+- Undisclosed content that Meta detects "becomes ineligible for recommendations". It stays visible to existing
+  followers.
+- Repeat failures "may face additional consequences to their account", and content across the whole account may
+  lose recommendations. Adding the disclosure lifts the restriction; an appeal is possible.
 
-## 2. Labels Meta applies itself
+## 2. Accounts featuring AI-generated people
+
+Source: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media
+Checked: 2026-12-03
+
+- "Disclosure is required for accounts that regularly feature an AI-generated person."
+- Creators use the account disclosure tool for an "AI-generated profile" label on Instagram and "AI-generated Page"
+  on Facebook.
+- "Unlabeled accounts featuring an AI-generated person are ineligible for recommendations until a label is added or
+  the creator successfully appeals."
+
+## 3. Labels Meta applies itself
 
 Source: https://www.meta.com/help/artificial-intelligence/1783222608822690/
 Checked: 2026-12-03
 
 - "Content with signals that we can identify indicating that it was created with AI will be labelled AI content."
+- Meta reads C2PA and IPTC metadata. AI-created content gets the label on the post; AI-edited content gets it in
+  the post's menu (Transparency Center page, section 1).
 - Content made with Meta's own AI tools "may be automatically labelled as AI content or, in some cases, feature a
   visible watermark."
-- Profiles and Pages that regularly post an AI-generated person can add an "AI-generated profile or AI-generated
-  Page label".
 - Ads follow different rules: "Labelling and identifying AI content is different for ads."
 
-## 3. Unoriginal content (Facebook monetization and reach)
+## 4. Unoriginal content on Facebook
 
-Source: https://creators.facebook.com/blog/combating-unoriginal-content
+Source: https://www.facebook.com/business/help/262834734651607
 Checked: 2026-12-03
 
-- Post dated 14 July 2025.
-- "Unoriginal content reuses or repurposes another creator's content repeatedly without crediting them".
-- Accounts that do this "will not only lose access to Facebook monetization programs for a period of time" "but
-  will also receive reduced distribution on everything they share."
-- "if our systems detect duplicate videos on Facebook, we will reduce the distribution of the copies".
-- Allowed: to "reshare content, add commentary in a reaction video or join in on a trend".
-- This post covers Facebook only.
+- "Third-party content that is posted without substantial changes is considered unoriginal and will receive reduced
+  distribution."
+- Posting unoriginal content "violates Meta's terms and Partner Monetisation Policies", and can cost
+  recommendations and monetization.
+- Minor changes that do not make content original include watermarks, "Adding background music", "Changing a
+  video's speed", subtitle transcripts, and basic compilations "without adding your own narrative or new
+  information".
+- Update of 13 March 2026 (https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/): "Content
+  that is duplicative or involves minor edits to another creator's post will be considered unoriginal and
+  deprioritized." Repeat posters "may see their account deemed non-recommendable and demonetized".
+- Earlier post of 14 July 2025 (https://creators.facebook.com/blog/combating-unoriginal-content): such accounts
+  "will not only lose access to Facebook monetization programs for a period of time".
+
+## 5. Unoriginal content on Instagram
+
+Source: https://creators.instagram.com/blog/rewarding-original-creators-on-instagram
+Checked: 2026-12-03
+
+- Post dated 30 April 2026. It extends the 2024 reels rules to photos and carousels.
+- "accounts that primarily post unoriginal content in photos or carousel posts, in addition to reels, will no
+  longer be shown in places where we recommend content."
+- Not enough to make content original: "just adding a border, watermark, subtitles or a credit in the captions."
+- Accounts recover when "a significant percentage of their recently posted photos, carousels and reels are
+  considered original in a 30-day period". Account Status shows the standing and allows an appeal.
+- 2024 baseline (https://creators.instagram.com/recommendations-and-originality, 30 April 2024): "when we find two or
+  more identical pieces of content on Instagram, we will only recommend the original one." Content "narrated with a
+  new voiceover" or materially edited is not replaced.
 
 ## Not covered yet
 
-- Instagram and Threads rules on unoriginal or reused content, and their effect on reach and monetization.
-  Contributions with a source link and a checked date are welcome.
+- Threads: no official page on monetization or unoriginal content was found on 2026-12-03.
+- Facebook Content Monetization is invitation-only; the Partner Monetization Policies page did not render its rules
+  for us. Contributions with a source link and a checked date are welcome.
 
 ## Change log
 
 - 2026-12-03: first version.
+- 2026-12-03: full live audit. Sections 1 and 2 now quote the Transparency Center page updated 2 December 2026
+  (recommendation penalty, account labels for AI-generated people); Facebook rules from the original content
+  guidelines and the March 2026 update; Instagram section added (photos and carousels from 30 April 2026).
