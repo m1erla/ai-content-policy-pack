@@ -53,8 +53,12 @@ This pack gives your agent the current text, so it can check a plan **before** y
 /plugin install ai-content-policy@ai-content-policy-pack
 ```
 
+Claude picks the skill up on its own when you plan or publish AI content; to call it directly, type
+`/ai-content-policy:ai-content-policy`.
+
 Auto-update is off by default for third-party marketplaces, and the rules change: update with
-`claude plugin update ai-content-policy@ai-content-policy-pack`, or from the Marketplaces tab in `/plugin`.
+`claude plugin update ai-content-policy@ai-content-policy-pack`, or turn on auto-update for this marketplace in
+the Marketplaces tab of `/plugin`.
 
 <details>
 <summary><b>Claude Code without the plugin system</b></summary>
