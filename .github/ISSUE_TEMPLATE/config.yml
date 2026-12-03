@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/OWNER/ai-content-policy-pack/discussions
+    about: Ask how to use the pack or suggest a platform.

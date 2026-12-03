@@ -7,7 +7,7 @@ description: Platform rules on AI-generated content for YouTube (incl. Shorts), 
 
 The rules each platform publishes about AI-generated content: when it must be labelled, what loses monetization or
 reach, and what is not allowed at all. Rules are short quotes with their source URL and the day they were last
-checked; the few lines marked "paraphrase" are not quotes. The platform's live page always wins over this pack.
+checked; any line marked "paraphrase" is the pack's own wording, not a quote. The platform's live page always wins over this pack.
 
 ## Files
 

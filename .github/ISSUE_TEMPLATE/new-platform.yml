@@ -1,0 +1,23 @@
+name: Add a platform or topic
+description: Suggest a platform (for example Pinterest, LinkedIn, Spotify) or a missing rule.
+labels: ["coverage"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and topic
+      placeholder: Instagram, unoriginal content and Reels reach
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Links to the platform's own pages
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I can open a pull request for this

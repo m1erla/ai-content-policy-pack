@@ -1,7 +1,14 @@
 # Changelog
 
-## 2026-12-03
+All notable changes are listed here. Rule refreshes are listed by date under the release they ship in.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-- First version: YouTube, TikTok, Meta and X, every section checked against the live pages on 2026-12-03
-  (YouTube sections 6 to 8 on 2026-12-01).
+## [Unreleased]
+
+## [0.1.0] - 2026-12-03
+
+### Added
+
+- YouTube, TikTok, Meta and X, every section checked against the live pages on 2026-12-03.
 - X: Creator Revenue Sharing ended on 7 September 2026; the pack covers Original Content Rewards.
+- `tools/check_freshness.py` with tests, weekly CI, Claude Code plugin manifests, issue forms.

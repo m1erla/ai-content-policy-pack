@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Source of banner.png (1280x420) and social-preview.png (1280x640).
+  Render: python tools/render_assets.py   (needs Google Chrome)
+  ?v=social switches to the social-preview layout.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f2e0; --surface: #fbf8ec; --line: #e2dcc8; --ink: #090909; --ink-muted: #4f4838;
+    --glass-fill: rgba(255,253,246,0.55); --glass-edge: rgba(255,255,255,0.85);
+    --scene-1: rgba(241,194,164,0.9); --scene-2: rgba(111,185,134,0.45); --scene-3: rgba(255,241,92,0.5);
+    --sage: #6fb986; --sage-text: #2b6142;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 420px; overflow: hidden; }
+  html.social, html.social body { height: 640px; }
+  body { background: var(--bg); font-family: Inter, sans-serif; color: var(--ink); position: relative; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .b1 { width: 520px; height: 420px; background: var(--scene-1); left: -120px; top: -160px; }
+  .b2 { width: 560px; height: 460px; background: var(--scene-2); right: -140px; bottom: -220px; }
+  .b3 { width: 380px; height: 300px; background: var(--scene-3); left: 520px; top: 180px; }
+  .wrap { position: relative; height: 100%; display: flex; align-items: center; gap: 56px; padding: 0 72px; }
+  .text { flex: 1 1 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font: 500 15px "JetBrains Mono", monospace;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .orb { width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff 0 14%, rgba(255,255,255,.2) 38%, transparent 60%),
+                radial-gradient(circle at 70% 75%, var(--scene-2), var(--scene-1) 70%);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), 0 6px 14px rgba(79,72,56,.18); }
+  h1 { font-weight: 700; font-size: 66px; line-height: 1.02; letter-spacing: -.03em; margin-top: 22px; }
+  h1 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  p.sub { font-size: 21px; line-height: 1.45; color: var(--ink-muted); margin-top: 20px; max-width: 590px; }
+  .card { flex: 0 0 420px; padding: 26px 28px; border-radius: 26px; background: var(--glass-fill);
+    border: 1px solid var(--glass-edge); backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(79,72,56,.16), inset 0 1px 0 #fff; }
+  .card h2 { font: 500 13px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-muted); margin-bottom: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0;
+    border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; }
+  .row:first-of-type { border-top: 0; }
+  .row span.meta { font: 500 13px "JetBrains Mono", monospace; color: var(--sage-text);
+    display: inline-flex; align-items: center; gap: 8px; }
+  .row span.meta::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--sage); }
+  .foot { margin-top: 14px; font: 500 13px "JetBrains Mono", monospace; color: var(--ink-muted); }
+  body.social .wrap { flex-direction: column; justify-content: center; align-items: flex-start; gap: 34px; }
+  body.social .card { display: flex; gap: 0; flex: none; padding: 18px 22px; width: 100%; }
+  body.social .card h2, body.social .foot { display: none; }
+  body.social .row { flex: 1; white-space: nowrap; border-top: 0; border-left: 1px solid var(--line); padding: 4px 20px; flex-direction: column;
+    align-items: flex-start; gap: 6px; }
+  body.social .row:first-of-type { border-left: 0; }
+  body.social .row:nth-of-type(3) { flex: 1.9; }
+  body.social .text { flex: none; }
+  body.social h1 { font-size: 78px; }
+  body.social p.sub { max-width: 860px; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="text">
+      <div class="eyebrow"><span class="orb"></span>Skill for coding agents</div>
+      <h1>AI content rules,<br><em>quoted</em> and dated.</h1>
+      <p class="sub">What YouTube, TikTok, Meta and X say about AI-generated content: labels, monetization and
+        outright bans. Every rule links its source.</p>
+    </div>
+    <div class="card">
+      <h2>Platforms covered</h2>
+      <div class="row">YouTube <span class="meta">checked</span></div>
+      <div class="row">TikTok <span class="meta">checked</span></div>
+      <div class="row">Facebook · Instagram · Threads <span class="meta">checked</span></div>
+      <div class="row">X <span class="meta">checked</span></div>
+      <div class="foot">refreshed weekly · source + date per rule</div>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get("v") === "social") { document.documentElement.classList.add("social"); document.body.classList.add("social"); }
+  </script>
+</body>
+</html>

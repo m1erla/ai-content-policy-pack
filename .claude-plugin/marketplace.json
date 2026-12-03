@@ -1,0 +1,12 @@
+{
+  "name": "ai-content-policy-pack",
+  "description": "AI content rules from YouTube, TikTok, Meta and X, quoted and dated, for coding agents.",
+  "owner": { "name": "OWNER" },
+  "plugins": [
+    {
+      "name": "ai-content-policy",
+      "source": "./",
+      "description": "When AI content must be labelled, what loses monetization or reach, and what is banned, quoted from each platform's own pages with source and checked date."
+    }
+  ]
+}

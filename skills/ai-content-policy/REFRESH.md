@@ -1,7 +1,7 @@
 # Refreshing the pack
 
-Run weekly, or whenever a platform announces a change. A refresh changes only the files in `platforms/` and
-`CHANGELOG.md` at the repository root.
+Run weekly, or whenever a platform announces a change. A refresh changes only the files in `platforms/`,
+`CHANGELOG.md` and the dates in `README.md`.
 
 ## Steps
 
@@ -17,7 +17,8 @@ Run weekly, or whenever a platform announces a change. A refresh changes only th
 5. A page that moved: follow the redirect, record the new URL, and note the move in the change log.
 6. A page that cannot be read: leave the section as it is, do not change its `Checked` date, and say so in the
    change log.
-7. Run `python tools/check_freshness.py` and fix anything it reports.
+7. In `README.md`, set the `rules_checked` badge date and the "Last checked" column to the new dates.
+8. Run `python tools/check_freshness.py` and fix anything it reports.
 
 ## Never
 

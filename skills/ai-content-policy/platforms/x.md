@@ -40,7 +40,7 @@ Checked: 2026-12-03
   "Cross-platform reposts".
 - An account whose monetization "is currently paused due to a previous policy violation" cannot enrol.
 
-## 4. AI video of armed conflict (historical: stated for a programme that ended)
+## 4. AI video of armed conflict (Creator Revenue Sharing, ended)
 
 Source: https://help.x.com/en/using-x/creator-revenue-sharing
 Checked: 2026-12-03

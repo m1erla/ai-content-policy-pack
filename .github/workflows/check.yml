@@ -2,18 +2,40 @@ name: check
 
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
-    - cron: "0 9 * * 1"   # Mondays 09:00 UTC: flags sections older than 30 days
+    - cron: "0 9 * * 1"   # Mondays 09:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  structure:
+    name: Tests and structure
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
+      - run: python tools/check_freshness.py --max-age 100000
+
+  freshness:
+    name: Rules checked within 30 days
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: python tools/check_freshness.py

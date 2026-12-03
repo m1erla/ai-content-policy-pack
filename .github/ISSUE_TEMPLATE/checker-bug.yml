@@ -1,0 +1,11 @@
+name: Checker bug
+description: tools/check_freshness.py passes or fails something it should not.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, its output, and what you expected.
+    validations:
+      required: true

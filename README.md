@@ -1,59 +1,88 @@
-# AI Content Policy Pack
+<p align="center">
+  <img src=".github/assets/banner.png" alt="AI content rules, quoted and dated: YouTube, TikTok, Meta and X" width="100%">
+</p>
 
-What YouTube, TikTok, Meta (Facebook, Instagram, Threads) and X say about AI-generated content, as a skill your
-coding agent can read: when AI content must be labelled, what loses monetization or reach, and what is banned
-outright.
+<p align="center">
+  <b>What YouTube, TikTok, Meta and X say about AI-generated content, as a skill your coding agent can read.</b><br>
+  When AI content must be labelled, what loses monetization or reach, and what is banned outright.
+</p>
 
-Rules are **short quotes from the platform's own pages**, each section with its **source URL** and the **date it
-was last checked**. The few lines that are not quotes are marked "paraphrase". No third-party blog posts. A checker
-in CI fails the build when a section loses its source or date, goes stale, or quotes too much.
+<p align="center">
+  <a href="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml"><img src="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml/badge.svg?branch=main" alt="Freshness check"></a>
+  <img src="https://img.shields.io/badge/rules_checked-2026--12--03-6fb986" alt="Rules checked 2026-12-03">
+  <img src="https://img.shields.io/badge/platforms-4-425ffb" alt="4 platforms">
+  <img src="https://img.shields.io/badge/Claude_Code-plugin-d97757" alt="Claude Code plugin">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-090909" alt="MIT license"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-fbb313" alt="PRs welcome"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#example">Example</a> ·
+  <a href="#coverage">Coverage</a> ·
+  <a href="#how-it-stays-current">How it stays current</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
 
 ## Why
 
-The rules sit in scattered help pages and change without much notice: YouTube's monetization page now has
-sections on AI personas and on shocking AI clips, and X replaced its creator payout programme in September 2026.
-Models trained months ago may not know the current wording. This pack gives your agent the current text, dated, so it can check a
-plan before you spend a render on it.
+Platform rules on AI content sit in scattered help pages and change without much notice. YouTube's monetization
+page now has sections on AI personas and on shocking AI clips; X replaced its creator payout programme in
+September 2026. Models trained months ago may not know the current wording.
 
-## What's inside
+This pack gives your agent the current text, so it can check a plan **before** you spend a render on it:
 
+- **Quoted, not summarised.** Rules are short quotes from the platform's own pages, every one checked against the
+  live page.
+- **Sourced and dated.** Every section links its source and says when it was last checked.
+- **Checked in CI.** The build fails when a section loses its source or date, goes stale, or quotes too much.
+- **Works with any agent.** A Claude Code plugin, or plain Markdown for Cursor, Codex, Gemini CLI and others.
+
+## Quick start
+
+**Claude Code (plugin):**
+
+```text
+/plugin marketplace add OWNER/ai-content-policy-pack
+/plugin install ai-content-policy@ai-content-policy-pack
 ```
-skills/ai-content-policy/
-  SKILL.md            when to use the pack, a publish checklist, rules for answering
-  REFRESH.md          how to re-check every source
-  platforms/
-    youtube.md        repetitive/inauthentic content, AI personas on sensitive topics, disclosure, spam, kids
-    tiktok.md         AI labels, C2PA auto labels, banned AIGC, unoriginal content
-    meta.md           AI labels on Facebook/Instagram/Threads, Facebook's unoriginal-content penalties
-    x.md              synthetic media, duplicate content, Original Content Rewards
-tools/check_freshness.py   source + date + quote-length checker
-```
 
-## Install
+Auto-update is off by default for third-party marketplaces, and the rules change: update with
+`claude plugin update ai-content-policy@ai-content-policy-pack`, or from the Marketplaces tab in `/plugin`.
 
-**Claude Code, for all projects:**
+<details>
+<summary><b>Claude Code without the plugin system</b></summary>
 
 ```sh
 git clone https://github.com/OWNER/ai-content-policy-pack
-cp -r ai-content-policy-pack/skills/ai-content-policy ~/.claude/skills/
+cp -r ai-content-policy-pack/skills/ai-content-policy ~/.claude/skills/        # all projects
+# or: cp -r ... your-project/.claude/skills/                                  # one project
 ```
 
-On Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 Copy-Item -Recurse ai-content-policy-pack\skills\ai-content-policy $HOME\.claude\skills\
 ```
 
-**Claude Code, one project only:** copy the folder into that project's `.claude/skills/`.
+</details>
 
-**Other agents (Cursor, Codex, Gemini CLI, ...):** copy the folder into your project and point your rules file or
-`AGENTS.md` at it:
+<details>
+<summary><b>Cursor, Codex, Gemini CLI and other agents</b></summary>
+
+Copy `skills/ai-content-policy/` into your project and add one line to your rules file or `AGENTS.md`:
 
 ```md
 Before planning or publishing AI-generated content, read skills/ai-content-policy/SKILL.md.
 ```
 
+</details>
+
 ## Example
+
+*Illustrative exchange:*
 
 > **You:** I'm making an AI-narrated finance explainer with a realistic AI host. Can it be monetized on YouTube,
 > and does it need a label?
@@ -63,25 +92,68 @@ Before planning or publishing AI-generated content, read skills/ai-content-polic
 > checked 2026-12-03). A realistic AI host likely needs the disclosure for content "that seems realistic"
 > (section 5). My reading: drop the persona or change the subject before you produce it.
 
-## Keeping it current
+The skill also carries a four-question publish checklist (labels, repetition, AI personas, banned uses) that the
+agent runs per target platform.
 
-Each section carries `Checked: YYYY-MM-DD`. CI runs the checker on every push and every Monday; a section older
-than 30 days fails it, so the scheduled run goes red until someone refreshes (forks included). To refresh, follow
-[REFRESH.md](skills/ai-content-policy/REFRESH.md). Several platform pages render with JavaScript or block plain
-fetchers, so use a real browser tool for those.
+## Coverage
 
-The checker does **not** compare quotes with the live pages: that is the refresh. If you spot a quote that no
-longer matches its page, open an issue with the link.
+| Platform | Labels and disclosure | Monetization and reach | Not allowed at all | Last checked |
+|---|---|---|---|---|
+| [YouTube](skills/ai-content-policy/platforms/youtube.md) | ✅ Yes (§5) | ✅ Yes: repetitive, reused, shocking, AI personas (§1 to 4) | ✅ Yes: spam, mass-production (§6) | 2026-12-03 |
+| [TikTok](skills/ai-content-policy/platforms/tiktok.md) | ✅ Yes, incl. C2PA auto labels (§1, 2) | 🟡 Partial: For You only (§4) | ✅ Yes (§3) | 2026-12-03 |
+| [Meta](skills/ai-content-policy/platforms/meta.md): Facebook, Instagram, Threads | ✅ Yes (§1, 2) | 🟡 Partial: Facebook only (§3) | ⬜ Not covered | 2026-12-03 |
+| [X](skills/ai-content-policy/platforms/x.md) | 🟡 Partial: conflict video, ended programme (§4) | ✅ Yes: Original Content Rewards (§3) | ✅ Yes: misleading media (§1) | 2026-12-03 |
+
+Not covered yet: TikTok Creator Rewards, Instagram and Threads originality, Pinterest, LinkedIn, Spotify, Twitch.
+[Help add them.](https://github.com/OWNER/ai-content-policy-pack/issues/new?template=new-platform.yml)
+
+## How it stays current
+
+```mermaid
+flowchart LR
+  A[Platform page] -->|weekly refresh, real browser| B[Short quote + Source + Checked date]
+  B --> C[check_freshness.py in CI]
+  C -->|older than 30 days| D[Build goes red]
+  C -->|all fresh| E[Agents read current rules]
+```
+
+- Each section carries `Source:` and `Checked: YYYY-MM-DD`. Every push and pull request checks the structure; a
+  Monday job fails when any section is older than 30 days, which is the signal to refresh.
+- [REFRESH.md](skills/ai-content-policy/REFRESH.md) is the refresh procedure. Several platform pages render with
+  JavaScript or block plain fetchers, so it uses a real browser.
+- The checker does **not** compare quotes with the live pages: that is the refresh. If a quote no longer matches,
+  [report it](https://github.com/OWNER/ai-content-policy-pack/issues/new?template=rule-changed.yml).
 
 ```sh
-python tools/check_freshness.py              # check the pack
-python -m unittest discover -s tests         # run the tests
+python tools/check_freshness.py            # check the pack
+python -m unittest discover -s tests       # run the tests
 ```
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```
+.claude-plugin/            plugin and marketplace manifests
+skills/ai-content-policy/
+  SKILL.md                 when to use the pack, publish checklist, rules for answering
+  REFRESH.md               how to re-check every source
+  platforms/               youtube.md, tiktok.md, meta.md, x.md
+tools/
+  check_freshness.py       source, date and quote-length checker (no dependencies)
+  render_assets.py         renders the banner images from .github/assets/banner.html
+tests/                     unittest suite for the checker
+```
+
+</details>
 
 ## Contributing
 
 New platforms and corrections are welcome. Every addition needs a link to the platform's own page, a checked
-date, and quotes of about 25 words or fewer (the checker's hard limit is 30). See [CONTRIBUTING.md](CONTRIBUTING.md).
+date, and quotes of about 25 words or fewer (the checker's hard limit is 30). See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+If the pack saves you time, a ⭐ helps other creators find it, and [sponsoring](https://github.com/sponsors/OWNER)
+keeps the weekly refresh going.
 
 ## Not legal advice
 
@@ -91,4 +163,4 @@ you rely on a rule. Quoted text belongs to its publishers and is quoted briefly 
 
 ## License
 
-MIT for the code and our own text. See [LICENSE](LICENSE).
+[MIT](LICENSE) for the code and our own text. Quoted platform text is not covered by the license.

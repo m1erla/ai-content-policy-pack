@@ -1,0 +1,32 @@
+name: A rule changed
+description: A platform page changed, moved, or no longer matches the pack.
+labels: ["policy-change"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File and section
+      placeholder: youtube.md section 4
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the platform's own page
+      placeholder: https://support.google.com/youtube/answer/...
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What the page says now
+      description: A short quote, about 25 words or fewer.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date you checked
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true

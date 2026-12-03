@@ -81,43 +81,49 @@ Checked: 2026-12-03
 ## 6. Spam and automated mass-production (Community Guidelines)
 
 Source: https://support.google.com/youtube/answer/2801973
-Checked: 2026-12-01
+Checked: 2026-12-03
 
-- A Community Guidelines policy (paraphrase): breaking it can bring strikes and removal, not only loss of
-  monetization.
 - "Automated or synthetic mass-production: Using automated tools or AI to churn out high volumes of similar content
   with minimal changes."
 - Example: "Channels that use the exact same background music and repetitive AI generated imagery across many
   videos, with each video reading out an AI-generated script."
-- AI disclosure "is not a free pass to violate our policies".
+- "this disclosure is not a free pass to violate our policies."
+- "For some violations, we may remove the content and issue a warning or a strike against your channel."
+- "If you get 3 strikes within 90 days, your channel may be terminated."
 
 ## 7. Made for kids (COPPA)
 
 Source: https://support.google.com/youtube/answer/9528076
-Checked: 2026-12-01
+Checked: 2026-12-03
 
-- Setting the audience is "your legal responsibility to comply with COPPA".
-- Factors include "characters ... that appeal to children, including animated characters or cartoon figures" and
-  "songs, stories or poems for children". Having some factors "does not automatically mean it's made for kids".
+- "it is your legal responsibility to comply with COPPA and/or other applicable laws and designate your content
+  accurately."
+- Factors include "characters, celebrities, or toys that appeal to children, including animated characters or
+  cartoon figures" and "songs, stories, or poems for children."
+- "Just because your content may include some of these factors does not automatically mean it's made for kids."
 
 ## 8. YPP suspension, appeal and reapplying
 
 Source: https://support.google.com/youtube/answer/9564590
-Checked: 2026-12-01
+Checked: 2026-12-03
 
-- Paraphrase, check the page for exact wording: after a suspension, appeal within 21 days. A rejected appeal
-  cannot be appealed again; reapply 90 days after the suspension date.
+- "you have the option to submit an appeal within 21 days of your suspension."
+- Before a scheduled suspension: "You can submit an appeal within 7 days before your scheduled suspension date."
+- "you can re-apply to YPP 90 days after your suspension date."
+- Decisions: "our teams will respond within 14 days with a decision".
 
 ## 9. Getting around a suspension
 
 Source: https://support.google.com/youtube/answer/1311392
-Checked: 2026-12-01
+Checked: 2026-12-03
 
-- From "Creator responsibility" (paraphrase): do not create new channels, or use existing ones, to get around
-  suspension restrictions. YouTube says this "could lead to termination of all channels".
+- "you should not create new (or use existing) channels to get around these restrictions, or apply to YPP with
+  related channels during your suspension period."
+- "Doing so could lead to termination of all channels."
 
 ## Change log
 
 - 2026-12-01: sections 6 to 9 checked through Context7 (`/websites/support_google_youtube`).
-- 2026-12-03: sections 1 to 5 checked against the live pages; sections 3 and 4 added (off-putting content, AI
-  personas on sensitive topics).
+- 2026-12-03: all sections checked against the live pages; sections 3 and 4 added (off-putting content, AI
+  personas on sensitive topics); sections 6 to 9 re-quoted from the live pages (strikes, COPPA wording, appeal
+  windows).
