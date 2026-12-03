@@ -42,7 +42,14 @@ RE_PLATFORM_NAME = re.compile(r"^[a-z0-9-]+\.md$")
 # HTML tags and comments, and every Unicode format character (category Cf: zero-width,
 # soft hyphen, text-direction controls, the invisible "tag" characters).
 RE_HTML = re.compile(r"<[!/?A-Za-z]")
-RE_URL = re.compile(r"(?i)(?:\b(?:https?|ftp):)?//([^/?#\\\s)\]>\"'`]*)|\bwww\.([^/?#\\\s)\]>\"'`]+)")
+# Links: every scheme-like token ("word:" followed by a slash, backslash or letter), every
+# protocol-relative "//" and every "www." is found. Only https:// with exactly two forward
+# slashes and a plain host passes; browsers also open "https:host", "https:/host" and
+# "https:\\host", so those count as unusual and fail.
+RE_SCHEME = re.compile(r"(?i)\b([a-z][a-z0-9+.-]*):(?=[/\\a-z0-9])")
+RE_PROTO_RELATIVE = re.compile(r"(?<![:\w/\\])[/\\]{2}(?=[^/\\\s])")
+RE_WWW = re.compile(r"(?i)(?<![\w.])www\.[^\s)\]>\"'`]+")
+RE_AUTHORITY = re.compile(r"//([^/?#\\\s)\]>\"'`]*)")
 
 RE_HOST = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
 
@@ -131,15 +138,29 @@ def check_links(path: Path, raw: str, result: Result, allowed: tuple[str, ...] |
     if allowed is None:
         result.add(path, f"no allowed domains for '{path.stem}': add them to SOURCE_DOMAINS in check_freshness.py")
         return
+    def host_ok(n: int, host: str) -> None:
+        # User info, ports, percent-encoding and non-ASCII hosts never match RE_HOST, so they fail here.
+        host = host.lower().rstrip(".")
+        if not RE_HOST.match(host):
+            result.add(path, f"line {n}: link with an unusual address '{host}': use a plain https://host/path")
+        elif not any(host == d or host.endswith("." + d) for d in allowed):
+            result.add(path, f"line {n}: link to {host}, which is not one of {path.stem}'s own sites")
+
     for n, line in enumerate(raw.splitlines(), 1):
-        for groups in RE_URL.findall(line):
-            # The authority ends at / ? # or a backslash (browsers read a backslash as /). Anything odd in it
-            # (user info, a port, non-ASCII or percent-encoded characters) is refused outright.
-            host = (groups[0] or "www." + groups[1]).lower().rstrip(".")
-            if not RE_HOST.match(host):
-                result.add(path, f"line {n}: link with an unusual address '{host}': use a plain https://host/path")
-            elif not any(host == d or host.endswith("." + d) for d in allowed):
-                result.add(path, f"line {n}: link to {host}, which is not one of {path.stem}'s own sites")
+        for m in RE_SCHEME.finditer(line):
+            rest = line[m.end():]
+            authority = RE_AUTHORITY.match(rest)
+            if m.group(1).lower() != "https":
+                result.add(path, f"line {n}: '{m.group(1)}:' link; only https:// links are allowed")
+            elif not authority or rest[2:3] in ("/", "\\"):
+                result.add(path, f"line {n}: link with an unusual address '{rest[:30]}': use a plain https://host/path")
+            else:
+                host_ok(n, authority.group(1))
+        for m in RE_PROTO_RELATIVE.finditer(line):
+            if line[max(0, m.start() - 6):m.start()].lower() != "https:":
+                result.add(path, f"line {n}: link without https: ('{line[m.start():m.start() + 30]}')")
+        for m in RE_WWW.finditer(line):
+            host_ok(n, re.split(r"[/?#\\]", m.group(0), maxsplit=1)[0])
 
 
 def check_file(path: Path, today: dt.date, max_age: int, result: Result) -> None:

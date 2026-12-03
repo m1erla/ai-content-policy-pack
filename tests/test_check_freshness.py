@@ -157,14 +157,28 @@ class HiddenAndLinks(unittest.TestCase):
         self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." See www.evil.io')), "not one of"))
 
     def test_backslash_trick_rejected(self):
-        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://evil.io\.example.com/a")), "not one of"))
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://evil.io\\.example.com/a")), "not one of"))
 
     def test_protocol_relative_link_rejected(self):
-        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." [x](//evil.io/p)')), "not one of"))
+        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." [x](//evil.io/p)')), "without https"))
 
     def test_odd_authority_rejected(self):
         for url in ("https://example.com:8443/a", "https://ex%61mple.com/a", "https://user@example.com/a"):
             self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", url)), "unusual address"), url)
+
+    def test_browser_normalised_forms_rejected(self):
+        for url in ("https:evil.io/a", "https:/evil.io/a", "https:\\evil.io/a", "https:///evil.io/a", "HTTPS:evil.io"):
+            self.assertTrue(run_on(GOOD.replace("https://example.com/a", "https://example.com/a " + url)), url)
+
+    def test_other_schemes_rejected(self):
+        for url in ("http://example.com/a", "javascript:alert(1)", "data:text/html,x", "ftp://example.com/a"):
+            self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." ' + url)), "only https"), url)
+
+    def test_backslash_protocol_relative_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." [x](\\\\evil.io/p)')), "without https"))
+
+    def test_plain_colons_in_text_pass(self):
+        self.assertEqual(run_on(GOOD.replace('- "A short quote."', '- "A short quote." Note: see section 2. At 09:00 UTC.')), [])
 
     def test_subdomain_allowed(self):
         self.assertEqual(run_on(GOOD.replace("https://example.com/a", "https://help.example.com/a")), [])
