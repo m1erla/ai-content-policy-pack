@@ -3,7 +3,7 @@
 
 Usage: python tools/render_assets.py [--chrome PATH]
 
-Writes banner-dark.png, banner-light.png (1280x420) and social-preview.png (1280x640).
+Writes banner-dark.png, banner-light.png (1280x420), social-preview.png and social-preview-light.png (1280x640).
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ TARGETS = [
     ("banner-dark.png", "", (1280, 420)),
     ("banner-light.png", "?theme=light", (1280, 420)),
     ("social-preview.png", "?v=social", (1280, 640)),
+    ("social-preview-light.png", "?v=social&theme=light", (1280, 640)),
 ]
 CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
