@@ -3,10 +3,14 @@
 
 Usage:
     python tools/check_pr.py --base origin/main [--today YYYY-MM-DD] [--max-days N]
+                             [--tz ZONE] [--author-id N --actor-id N --maintainer-id N]
 
 For each platform file the branch changes (compared with its merge base on --base):
   - every changed or new section has a 'Checked:' date that is later than before and
-    no more than --max-days old (default 14), so the contributor read the live page;
+    no more than --max-days old (default 14), so the contributor read the live page.
+    The maintainer's own pull request may keep a date equal to today's: a second check on the
+    same day as the last one. CI passes the numeric GitHub IDs of the pull request's author, of
+    the account that triggered the run and of the repository owner; all three must match;
   - the file's own '## Change log' gained a line;
   - CHANGELOG.md changed too.
 
@@ -17,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import subprocess
 import sys
 from pathlib import Path
@@ -52,8 +57,10 @@ def _checked(body: str) -> dt.date | None:
     return cf.parse_date(found[0]) if found else None
 
 
-def compare(name: str, old: str | None, new: str | None, today: dt.date, max_days: int) -> list[str]:
-    """Problems with one platform file's change (old or new is None for an added or removed file)."""
+def compare(name: str, old: str | None, new: str | None, today: dt.date, max_days: int,
+            same_day_ok: bool = False) -> list[str]:
+    """Problems with one platform file's change (old or new is None for an added or removed file).
+    same_day_ok lets a section keep an unchanged date when that date is today (maintainer only)."""
     if new is None:
         return [f"{name}: the pull request deletes this platform file; only the maintainer removes a platform"]
     (old_intro, before), (new_intro, after) = _sections(old or ""), _sections(new)
@@ -65,7 +72,10 @@ def compare(name: str, old: str | None, new: str | None, today: dt.date, max_day
         day, old_day = _checked(body), _checked(before.get(heading, ""))
         if not day:
             problems.append(f"{name}: [{heading}] changed but has no valid 'Checked:' date")
-        elif old_day and day <= old_day:
+        elif old_day and day == old_day == today and not same_day_ok:
+            problems.append(f"{name}: [{heading}] was already checked today ('Checked: {day}'); only the "
+                            "maintainer's own pull request may re-check a section on the same day")
+        elif old_day and (day < old_day or (day == old_day and not (same_day_ok and day == today))):
             problems.append(f"{name}: [{heading}] changed but 'Checked: {day}' was not updated; "
                             "re-read the source page and set today's date")
         elif (today - day).days > max_days:
@@ -78,6 +88,13 @@ def compare(name: str, old: str | None, new: str | None, today: dt.date, max_day
     if touched and (log_key is None or after[log_key] == old_log):
         problems.append(f"{name}: sections changed but '## Change log' has no new line")
     return problems
+
+
+def is_maintainer(author_id: str, actor_id: str, maintainer_id: str) -> bool:
+    """True when the pull request's author and the account that triggered the run are the repository owner.
+    Numeric account IDs, not logins: a login can be renamed and later claimed by someone else."""
+    ids = [i.strip() for i in (author_id, actor_id, maintainer_id)]
+    return ids[2].isdigit() and ids[0] == ids[2] and ids[1] == ids[2]
 
 
 def _git(*args: str) -> str:
@@ -95,9 +112,16 @@ def _show(ref: str, path: str) -> str | None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", required=True, help="branch the pull request merges into, e.g. origin/main")
-    ap.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today())
+    ap.add_argument("--today", type=dt.date.fromisoformat, default=None)
+    ap.add_argument("--tz", default="UTC", help="time zone that defines today when --today is not given")
     ap.add_argument("--max-days", type=int, default=14)
+    ap.add_argument("--author-id", default="", help="numeric GitHub ID of the pull request's author")
+    ap.add_argument("--actor-id", default="", help="numeric GitHub ID of the account that triggered the run")
+    ap.add_argument("--maintainer-id", default="", help="numeric GitHub ID of the repository owner")
     args = ap.parse_args(argv)
+    tz = dt.timezone.utc if args.tz == "UTC" else ZoneInfo(args.tz)
+    today = args.today or dt.datetime.now(tz).date()
+    same_day_ok = is_maintainer(args.author_id, args.actor_id, args.maintainer_id)
 
     base = _git("merge-base", args.base, "HEAD").strip()
     changed = [p for p in _git("diff", "-z", "--name-only", "--no-renames", base, "HEAD").split("\0") if p]
@@ -109,7 +133,8 @@ def main(argv: list[str] | None = None) -> int:
 
     problems = []
     for path in platform_files:
-        problems += compare(Path(path).name, _show(base, path), _show("HEAD", path), args.today, args.max_days)
+        problems += compare(Path(path).name, _show(base, path), _show("HEAD", path), today, args.max_days,
+                            same_day_ok)
     if platform_files and "CHANGELOG.md" not in changed:
         problems.append("CHANGELOG.md: platform rules changed but CHANGELOG.md did not")
 
