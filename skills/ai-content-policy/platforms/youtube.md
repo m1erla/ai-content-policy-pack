@@ -1,0 +1,123 @@
+# YouTube: AI content, monetization and disclosure
+
+Short quotes from the YouTube Help Center. Each section names its source and the day it was last checked
+against the live page. Follow the link for the full text: YouTube's page is the authority, not this file.
+
+Last refresh: 2026-12-03
+
+## 1. Generic or repetitive content (monetization)
+
+Source: https://support.google.com/youtube/answer/1311392
+Checked: 2026-12-03
+
+- Changelog note of 15 July 2025: "repetitious content" was renamed to "inauthentic content", which "includes
+  content that is repetitive or mass-produced". The page body still uses the heading "Generic or Repetitive
+  Content".
+- Channels should "Not be mass-produced, generic, repetitive, or manipulative."
+- The section covers "content that looks like it's made with a template" and content that "may feel repetitive to
+  viewers after watching several videos in a row".
+- Not allowed to monetize:
+  - "Similar or repetitive content with low educational value, commentary, narratives, or minimal variation across
+    videos"
+  - "Videos where characters are put in the same situation over and over again with the same outcome"
+  - "Image slideshows, templated storylines, or scrolling text with minimal or no narrative, commentary, or
+    educational value"
+  - "AI-generated content made with generic or unoriginal templates giving the impression of mass production"
+- Allowed example: "Same intro and outro for your videos, but the bulk of your content is different".
+
+## 2. Reused content (monetization)
+
+Source: https://support.google.com/youtube/answer/1311392
+Checked: 2026-12-03
+
+- Unchanged by the 2025 rename: "There is no change to our reused content policy".
+- Not allowed includes: "Content that exclusively features readings of other materials you did not originally
+  create".
+
+## 3. Unsatisfying or off-putting content (monetization)
+
+Source: https://support.google.com/youtube/answer/1311392
+Checked: 2026-12-03
+
+- Content that "appears designed to shock or surprise viewers for the sole purpose of getting views".
+- Not allowed includes:
+  - "videos that stitch together unrelated or inconsistent AI clips to surprise or shock viewers"
+  - "realistic visuals tricking viewers into believing a fake celebrity death or natural disaster has occurred"
+  - "Content that repeatedly uses disturbing themes (such as violence or loss) without building a cohesive
+    narrative"
+- Allowed AI use: "using AI to visualize a unique character and narrative you invented"; "using AI to edit your
+  video scripts or generate a unique background visual for your content".
+
+## 4. AI personas on sensitive topics (monetization)
+
+Source: https://support.google.com/youtube/answer/1311392
+Checked: 2026-12-03
+
+- Covers "AI-generated personas to deliver information on sensitive topics", naming "health, legal issues,
+  finances, or politics".
+- Consequence: "channels uploading this content will not be allowed to monetize".
+- Examples: an AI "doctor" giving diagnoses or remedies; "AI-generated podcast hosts offering financial guidance,
+  investment tips, or wealth management advice"; "AI personas giving legal advice or interpreting laws".
+
+## 5. Disclosing AI (altered or synthetic content)
+
+Source: https://support.google.com/youtube/answer/14328491
+Checked: 2026-12-03
+
+- "We require creators to disclose AI-generated or altered content that seems realistic."
+- Disclosure is required for GenAI content that:
+  - "Makes a real person appear to say or do something they didn't do."
+  - "Alters footage of a real event or place."
+  - "Generates a realistic scene that didn't actually occur."
+  - "Creates music that's the main focus of the video."
+- Not required: "Creators don't need to disclose non-realistic content that's made with AI, or edits to realistic
+  content that are minor." Examples on the page include production help with an outline, script, thumbnail or
+  title, caption creation, idea generation, and "Cloning one's own voice to create voice overs or dubs".
+- "Disclosing AI content alone won't limit a video's audience or impact its eligibility to earn money."
+- Not disclosing can bring "penalties from YouTube, including removal of content or suspension from the YouTube
+  Partner Program".
+- YouTube may label content itself, for example when it "contains C2PA metadata".
+
+## 6. Spam and automated mass-production (Community Guidelines)
+
+Source: https://support.google.com/youtube/answer/2801973
+Checked: 2026-12-01
+
+- A Community Guidelines policy (paraphrase): breaking it can bring strikes and removal, not only loss of
+  monetization.
+- "Automated or synthetic mass-production: Using automated tools or AI to churn out high volumes of similar content
+  with minimal changes."
+- Example: "Channels that use the exact same background music and repetitive AI generated imagery across many
+  videos, with each video reading out an AI-generated script."
+- AI disclosure "is not a free pass to violate our policies".
+
+## 7. Made for kids (COPPA)
+
+Source: https://support.google.com/youtube/answer/9528076
+Checked: 2026-12-01
+
+- Setting the audience is "your legal responsibility to comply with COPPA".
+- Factors include "characters ... that appeal to children, including animated characters or cartoon figures" and
+  "songs, stories or poems for children". Having some factors "does not automatically mean it's made for kids".
+
+## 8. YPP suspension, appeal and reapplying
+
+Source: https://support.google.com/youtube/answer/9564590
+Checked: 2026-12-01
+
+- Paraphrase, check the page for exact wording: after a suspension, appeal within 21 days. A rejected appeal
+  cannot be appealed again; reapply 90 days after the suspension date.
+
+## 9. Getting around a suspension
+
+Source: https://support.google.com/youtube/answer/1311392
+Checked: 2026-12-01
+
+- From "Creator responsibility" (paraphrase): do not create new channels, or use existing ones, to get around
+  suspension restrictions. YouTube says this "could lead to termination of all channels".
+
+## Change log
+
+- 2026-12-01: sections 6 to 9 checked through Context7 (`/websites/support_google_youtube`).
+- 2026-12-03: sections 1 to 5 checked against the live pages; sections 3 and 4 added (off-putting content, AI
+  personas on sensitive topics).

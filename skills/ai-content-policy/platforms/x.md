@@ -1,0 +1,58 @@
+# X: synthetic media and creator payouts
+
+Short quotes from the X Help Center. Each section names its source and the day it was last checked against the
+live page. X's pages are the authority, not this file.
+
+Last refresh: 2026-12-03
+
+## 1. Synthetic and manipulated media
+
+Source: https://help.x.com/en/rules-and-policies/authenticity
+Checked: 2026-12-03
+
+- The old manipulated-media URL redirects to the Authenticity policy, whose first heading is "April 2025".
+- "You may not share inauthentic media, including, manipulated, or out-of-context media that may result in
+  widespread confusion on public issues, impact public safety, or cause serious harm".
+- "We may use our own technology or receive reports through partnerships with third parties in order to determine
+  if media have been manipulated".
+- Allowed: "Sharing manipulated or out-of-context media in non-deceptive ways."
+- Fake personas may not use "stock, stolen or AI-generated profile photos" to deceive.
+
+## 2. Duplicate content across accounts (spam)
+
+Source: https://help.x.com/en/rules-and-policies/authenticity
+Checked: 2026-12-03
+
+- Not allowed: "Operating multiple accounts that post substantially similar or identical content to one another".
+  Cross-posting "localized into another language is permitted".
+- Not allowed: "repeatedly posting identical or nearly identical posts in a duplicative manner".
+
+## 3. Payout programme: Original Content Rewards
+
+Source: https://help.x.com/en/using-x/original-content-rewards
+Checked: 2026-12-03
+
+- Creator Revenue Sharing "sunset on September 7, 2026"; creators apply to Original Content Rewards in Creator
+  Studio (https://help.x.com/en/using-x/creator-revenue-sharing).
+- Original content is "content you have personally created" that "reflects your own voice, perspective, or
+  expertise."
+- Not original under the programme: "Copied content", "Minimally modified content", "Aggregated content" and
+  "Cross-platform reposts".
+- An account whose monetization "is currently paused due to a previous policy violation" cannot enrol.
+
+## 4. AI video of armed conflict (historical: stated for a programme that ended)
+
+Source: https://help.x.com/en/using-x/creator-revenue-sharing
+Checked: 2026-12-03
+
+- X does not offer a general AI-label tool to creators in the pages this pack covers. The only AI disclosure rule
+  found is this one, written for Creator Revenue Sharing, which ended on 7 September 2026.
+- From 3 March 2026, "users who post AI-generated videos of an armed conflict without adding a disclosure that it
+  was made with AI will be suspended from Creator Revenue Sharing for 90 days."
+- "Subsequent violations will result in a permanent suspension of further payments."
+- The rule is stated on the Creator Revenue Sharing page; whether it carries over to Original Content Rewards is
+  not stated there.
+
+## Change log
+
+- 2026-12-03: first version.
