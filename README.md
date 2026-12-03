@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml"><img src="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml/badge.svg?branch=main" alt="Freshness check"></a>
+  <a href="https://github.com/m1erla/ai-content-policy-pack/actions/workflows/check.yml"><img src="https://github.com/m1erla/ai-content-policy-pack/actions/workflows/check.yml/badge.svg?branch=main" alt="Freshness check"></a>
   <img src="https://img.shields.io/badge/rules_checked-2026--12--03-34d399?style=flat&labelColor=0b0f0e" alt="Rules checked 2026-12-03">
   <img src="https://img.shields.io/badge/platforms-4-34d399?style=flat&labelColor=0b0f0e" alt="4 platforms">
   <img src="https://img.shields.io/badge/Claude_Code-plugin-34d399?style=flat&labelColor=0b0f0e" alt="Claude Code plugin">
@@ -49,7 +49,7 @@ This pack gives your agent the current text, so it can check a plan **before** y
 **Claude Code (plugin):**
 
 ```text
-/plugin marketplace add OWNER/ai-content-policy-pack
+/plugin marketplace add m1erla/ai-content-policy-pack
 /plugin install ai-content-policy@ai-content-policy-pack
 ```
 
@@ -60,7 +60,7 @@ Auto-update is off by default for third-party marketplaces, and the rules change
 <summary><b>Claude Code without the plugin system</b></summary>
 
 ```sh
-git clone https://github.com/OWNER/ai-content-policy-pack
+git clone https://github.com/m1erla/ai-content-policy-pack
 cp -r ai-content-policy-pack/skills/ai-content-policy ~/.claude/skills/        # all projects
 # or: cp -r ... your-project/.claude/skills/                                  # one project
 ```
@@ -109,7 +109,7 @@ agent runs per target platform.
 | [X](skills/ai-content-policy/platforms/x.md) | 🟡 Partial: conflict video, ended programme (§4) | ✅ Yes: Original Content Rewards (§3) | ✅ Yes: misleading media (§1) | 2026-12-03 |
 
 Not covered yet: TikTok Creator Rewards, Instagram and Threads originality, Pinterest, LinkedIn, Spotify, Twitch.
-[Help add them.](https://github.com/OWNER/ai-content-policy-pack/issues/new?template=new-platform.yml)
+[Help add them.](https://github.com/m1erla/ai-content-policy-pack/issues/new?template=new-platform.yml)
 
 ## How it stays current
 
@@ -127,7 +127,7 @@ flowchart LR
 - [REFRESH.md](skills/ai-content-policy/REFRESH.md) is the refresh procedure. Several platform pages render with
   JavaScript or block plain fetchers, so it uses a real browser.
 - The checker does **not** compare quotes with the live pages: that is the refresh. If a quote no longer matches,
-  [report it](https://github.com/OWNER/ai-content-policy-pack/issues/new?template=rule-changed.yml).
+  [report it](https://github.com/m1erla/ai-content-policy-pack/issues/new?template=rule-changed.yml).
 
 ```sh
 python tools/check_freshness.py            # check the pack
@@ -157,7 +157,7 @@ New platforms and corrections are welcome. Every addition needs a link to the pl
 date, and quotes of about 25 words or fewer (the checker's hard limit is 30). See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-If the pack saves you time, a ⭐ helps other creators find it, and [sponsoring](https://github.com/sponsors/OWNER)
+If the pack saves you time, a ⭐ helps other creators find it, and [sponsoring](https://github.com/sponsors/m1erla)
 keeps the weekly refresh going.
 
 ## Not legal advice

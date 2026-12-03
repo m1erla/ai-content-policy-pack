@@ -1,7 +1,7 @@
 {
   "name": "ai-content-policy-pack",
   "description": "AI content rules from YouTube, TikTok, Meta and X, quoted and dated, for coding agents.",
-  "owner": { "name": "OWNER" },
+  "owner": { "name": "Furkan Karakuş", "url": "https://github.com/m1erla" },
   "plugins": [
     {
       "name": "ai-content-policy",

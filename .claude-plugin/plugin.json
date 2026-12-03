@@ -1,9 +1,9 @@
 {
   "name": "ai-content-policy",
   "description": "When AI content must be labelled, what loses monetization or reach, and what is banned, quoted from YouTube, TikTok, Meta and X with source and checked date.",
-  "author": { "name": "OWNER", "url": "https://github.com/OWNER" },
-  "homepage": "https://github.com/OWNER/ai-content-policy-pack",
-  "repository": "https://github.com/OWNER/ai-content-policy-pack",
+  "author": { "name": "Furkan Karakuş", "url": "https://github.com/m1erla" },
+  "homepage": "https://github.com/m1erla/ai-content-policy-pack",
+  "repository": "https://github.com/m1erla/ai-content-policy-pack",
   "license": "MIT",
   "keywords": ["ai", "youtube", "tiktok", "instagram", "policy", "monetization", "disclosure", "creators"]
 }

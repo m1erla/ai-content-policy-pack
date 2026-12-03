@@ -4,10 +4,10 @@ title: "AI Content Policy Pack"
 abstract: "Platform rules on AI-generated content for YouTube, TikTok, Meta and X, quoted with source and checked date, as a skill for coding agents."
 type: software
 authors:
-  - name: "AUTHOR_NAME"
-repository-code: "https://github.com/OWNER/ai-content-policy-pack"
+  - name: "Furkan Karakuş"
+repository-code: "https://github.com/m1erla/ai-content-policy-pack"
 license: MIT
 keywords: [ai-generated-content, content-policy, youtube, tiktok, meta, creators, claude-code]
 version: "0.1.0"
 date-released: "2026-12-03"
-url: "https://github.com/OWNER/ai-content-policy-pack"
+url: "https://github.com/m1erla/ai-content-policy-pack"
