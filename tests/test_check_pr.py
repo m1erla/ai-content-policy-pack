@@ -62,6 +62,39 @@ class CompareTest(unittest.TestCase):
         new = edit(OLD, ('"A short quote."', '"A new quote."'), LOG)
         self.assertTrue(has(self.run_cmp(new), "was not updated"))
 
+    def test_same_day_recheck_passes_for_maintainer(self):
+        old = OLD.replace("Checked: 2026-12-01", f"Checked: {TODAY.isoformat()}")
+        new = edit(old, ('"A short quote."', '"A new quote."'), LOG)
+        self.assertEqual(cp.compare("p.md", old, new, TODAY, 14, same_day_ok=True), [])
+
+    def test_same_day_recheck_fails_for_others_with_clear_message(self):
+        old = OLD.replace("Checked: 2026-12-01", f"Checked: {TODAY.isoformat()}")
+        new = edit(old, ('"A short quote."', '"A new quote."'), LOG)
+        self.assertTrue(has(cp.compare("p.md", old, new, TODAY, 14), "already checked today"))
+
+    def test_maintainer_still_needs_a_new_date_on_a_later_day(self):
+        new = edit(OLD, ('"A short quote."', '"A new quote."'), LOG)
+        self.assertTrue(has(cp.compare("p.md", OLD, new, TODAY, 14, same_day_ok=True), "was not updated"))
+
+    def test_maintainer_cannot_move_a_date_back_to_today(self):
+        tomorrow = (TODAY + dt.timedelta(days=1)).isoformat()
+        old = OLD.replace("Checked: 2026-12-01", f"Checked: {tomorrow}")
+        new = edit(old, ('"A short quote."', '"A new quote."'), (f"Checked: {tomorrow}", f"Checked: {TODAY}"), LOG)
+        self.assertTrue(has(cp.compare("p.md", old, new, TODAY, 14, same_day_ok=True), "was not updated"))
+
+    def test_maintainer_cannot_keep_an_unchanged_future_date(self):
+        tomorrow = (TODAY + dt.timedelta(days=1)).isoformat()
+        old = OLD.replace("Checked: 2026-12-01", f"Checked: {tomorrow}")
+        new = edit(old, ('"A short quote."', '"A new quote."'), LOG)
+        self.assertTrue(has(cp.compare("p.md", old, new, TODAY, 14, same_day_ok=True), "was not updated"))
+
+    def test_same_day_exception_is_per_section(self):
+        old = OLD.replace("Checked: 2026-12-01\n\n- \"A short", f"Checked: {TODAY}\n\n- \"A short")
+        new = edit(old, ('"A short quote."', '"A new quote."'), ('"Another quote."', '"Changed."'), LOG)
+        problems = cp.compare("p.md", old, new, TODAY, 14, same_day_ok=True)
+        self.assertEqual(len(problems), 1)
+        self.assertTrue(has(problems, "[2. Money]"))
+
     def test_change_with_old_date_fails(self):
         new = edit(OLD, ('"A short quote."', '"A new quote."'),
                    ("Checked: 2026-12-01\n\n- \"A new", "Checked: 2026-12-02\n\n- \"A new"), LOG)
@@ -116,6 +149,16 @@ class CompareTest(unittest.TestCase):
         new = old.replace('"A short quote."', '"Changed."')
         self.assertTrue(has(cp.compare("p.md", old, edit(new, LOG), TODAY, 14), "was not updated"))
 
+
+class MaintainerTest(unittest.TestCase):
+    def test_identity(self):
+        self.assertFalse(cp.is_maintainer("", "", ""))
+        self.assertFalse(cp.is_maintainer(" ", " ", " "))
+        self.assertFalse(cp.is_maintainer("123", "456", "123"))  # someone else pushed to the owner's pull request
+        self.assertFalse(cp.is_maintainer("456", "123", "123"))  # the owner pushed to someone else's pull request
+        self.assertFalse(cp.is_maintainer("abc", "abc", "abc"))
+        self.assertTrue(cp.is_maintainer("123", "123", "123"))
+        self.assertTrue(cp.is_maintainer(" 123", "123 ", "123"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -46,9 +46,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.15"
-      - run: python tools/check_pr.py --base "origin/$BASE_REF"
+      - run: >-
+          python tools/check_pr.py --base="origin/$BASE_REF" --tz=UTC
+          --author-id="$PR_AUTHOR_ID" --actor-id="$PR_ACTOR_ID" --maintainer-id="$REPO_OWNER_ID"
         env:
           BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          PR_ACTOR_ID: ${{ github.actor_id }}
+          REPO_OWNER_ID: ${{ github.repository_owner_id }}
 
   freshness:
     name: Rules checked within 30 days

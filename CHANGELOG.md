@@ -26,6 +26,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Meta sections 6 (removed or restricted AI content) and 7 (AI info label on ads). Skill: the reading guide and
   publish checklist cover the new sections (account labels, ads, earning money, automation). README: a "Do I
   need an AI label?" table per platform.
+- Review fixes after a Gemini 4 Neon review of every file: quotes against summaries made explicit in every file,
+  section cross-references in the skill completed, YouTube reused content, disclosure and 2027 details, TikTok's
+  required versus encouraged labels, and a "Not covered yet" list in every platform file.
+- `check_pr.py`: the maintainer's own pull request may re-check a section twice on one day. CI passes the numeric
+  account IDs of the author, the account that triggered the run and the owner; all three must match. Today is
+  fixed to UTC.
 - `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
 - Every pull request, Dependabot's included, needs the maintainer's approval and passing checks to merge.
 - Security checks: links only to each platform's own sites; no HTML, comments or invisible characters in

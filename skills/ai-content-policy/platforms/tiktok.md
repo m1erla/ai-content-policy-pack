@@ -1,7 +1,8 @@
 # TikTok: AI-generated content and originality
 
-Short quotes from TikTok's support pages, Community Guidelines, Creator Academy and newsroom. Each section names its
-source and the day it was last checked against the live page. TikTok's pages are the authority, not this file.
+Short quotes from TikTok's support pages, Community Guidelines, Creator Academy and newsroom. Text in quotation
+marks is TikTok's wording; text outside them is this pack's summary. Each section names its source and the day it
+was last checked against the live page. TikTok's pages are the authority, not this file.
 
 Last refresh: 2026-12-03
 
@@ -11,14 +12,17 @@ Source: https://www.tiktok.com/support/faq_detail?id=7636670084747893268
 Checked: 2026-12-03
 
 - The old support URL (support.tiktok.com, ai-generated-content) now redirects here.
-- "We also require creators to label all AI-generated content that contains realistic images, audio, and video".
-- "we encourage creators to label content that has been either completely generated or significantly edited by AI".
+- Required: "We also require creators to label all AI-generated content that contains realistic images, audio,
+  and video". The Community Guidelines say the same for "realistic-looking scenes or people" (section 4).
+- Encouraged beyond realistic content: "we encourage creators to label content that has been either completely generated
+  or significantly edited by AI".
 - Significantly edited content includes subjects "portrayed saying something they didn't say, for example,
   AI-generated speech" and face swaps that make the subject "no longer recognizable".
 - Ways to disclose: the "creator labeled as AI-generated" label, or "adding text, a hashtag sticker, or context in
-  the post's description".
+  the post's description". The page does not say whether a caption alone meets the requirement for realistic
+  content.
 - "Turning on the AI-generated content setting won't affect the distribution of your video as long as it doesn't
-  violate our Community Guidelines."
+  violate our Community Guidelines." Viewers can still choose to see less AI-generated content (section 6).
 - "We may remove content that violates our Community Guidelines policies by depicting misleading information or
   unlabeled AI-generated content."
 
@@ -40,7 +44,7 @@ Checked: 2026-12-03
 - "Some AI-generated content or edited media can still cause harm, even if properly labeled."
 - Not allowed: "Fake authoritative sources or crisis events, or falsely shows public figures in certain contexts".
   "This includes being bullied, making an endorsement, or being endorsed."
-- Not allowed: "The likeness of young people under the age of 18, or the likeness of adult private figures used
+- Not allowed in AI-generated or edited media: "The likeness of young people under the age of 18, or the likeness of adult private figures used
   without their permission."
 - "We take action on any content that violates our Community Guidelines, regardless of whether it was altered
   with AI."
@@ -78,9 +82,10 @@ Checked: 2026-12-03
   low-quality images, or slide videos."
 - Ineligible: clickbait that "lacks meaningful value and is primarily designed to attract followers, likes, or
   advertisement clicks."
-- Thresholds: "5 video violations in the past 30 days"; "5 total account violations" makes an account permanently
-  ineligible.
-- The page has no rule naming AI-generated content.
+- Also listed as ineligible: "Your account has 5 video violations in the past 30 days." And "5 total account
+  violations, which will make you permanently ineligible for the program."
+- This page has no rule naming AI-generated content. The Creator Rewards support page and the regional programme
+  terms were not read (see Not covered yet), so the pack cannot say there is no AI rule.
 
 ## 6. Likeness Detection and AI transparency tools
 
@@ -97,11 +102,17 @@ Checked: 2026-12-03
 
 ## Not covered yet
 
-- The Creator Rewards support page (faq_detail?id=7581821550694013452) did not render on 2026-12-03, and regional
-  programme terms were not read. Contributions with a source link and a checked date are welcome.
+- The Creator Rewards support page (https://www.tiktok.com/support/faq_detail?id=7581821550694013452) did not
+  render on 2026-12-03, and regional programme terms were not read.
+- AI in TikTok ads, branded content and TikTok Shop; copyright and the Commercial Music Library; appealing an auto
+  label; the Content Posting API rules for automated posting.
+- Contributions with a source link and a checked date are welcome.
 
 ## Change log
 
 - 2026-12-03: first version.
 - 2026-12-03: full live audit. Sections 1 to 4 moved to the new URLs the old ones redirect to and gained missing
   lines; section 5 (Creator Rewards Program) and section 6 (Likeness Detection, transparency tool) added.
+- 2026-12-03: review fixes. Section 1 separates the required label (realistic content) from the encouraged one;
+  section 3 scopes the likeness ban; section 5 states the violation thresholds and that the support page was not
+  read; a longer not-covered list.

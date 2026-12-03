@@ -1,7 +1,8 @@
 # YouTube: AI content, monetization and disclosure
 
-Short quotes from the YouTube Help Center. Each section names its source and the day it was last checked
-against the live page. Follow the link for the full text: YouTube's page is the authority, not this file.
+Short quotes from the YouTube Help Center. Text in quotation marks is YouTube's wording; text outside them is this
+pack's summary. Each section names its source and the day it was last checked against the live page. Follow the
+link for the full text: YouTube's page is the authority, not this file.
 
 Last refresh: 2026-12-03
 
@@ -31,6 +32,12 @@ Source: https://support.google.com/youtube/answer/1311392
 Checked: 2026-12-03
 
 - Unchanged by the 2025 rename: "There is no change to our reused content policy".
+- Reused content means channels that "repurpose content that's already on YouTube or another online source without
+  adding significant original commentary, substantive modifications, or educational or entertainment value."
+- "Our reused content policy applies to your channel as a whole." Monetization "may be removed from your entire
+  channel."
+- Allowed when "viewers can tell that there's a meaningful difference between the original video and your video";
+  copyright still applies.
 - Not allowed includes: "Content that exclusively features readings of other materials you did not originally
   create".
 
@@ -56,7 +63,7 @@ Checked: 2026-12-03
 - Covers "AI-generated personas to deliver information on sensitive topics", naming "health, legal issues,
   finances, or politics".
 - Consequence: "channels uploading this content will not be allowed to monetize".
-- Examples: an AI "doctor" giving diagnoses or remedies; "AI-generated podcast hosts offering financial guidance,
+- Examples: an AI doctor persona giving diagnoses or remedies; "AI-generated podcast hosts offering financial guidance,
   investment tips, or wealth management advice"; "AI personas giving legal advice or interpreting laws".
 
 ## 5. Disclosing AI (altered or synthetic content)
@@ -65,6 +72,7 @@ Source: https://support.google.com/youtube/answer/14328491
 Checked: 2026-12-03
 
 - "We require creators to disclose AI-generated or altered content that seems realistic."
+- How: "the 'AI use' setting is available to creators using YouTube Studio", during upload.
 - Disclosure is required for GenAI content that:
   - "Makes a real person appear to say or do something they didn't do."
   - "Alters footage of a real event or place."
@@ -92,7 +100,8 @@ Checked: 2026-12-03
   with minimal changes."
 - Example: "Channels that use the exact same background music and repetitive AI generated imagery across many
   videos, with each video reading out an AI-generated script."
-- "this disclosure is not a free pass to violate our policies."
+- "Creators should disclose when content is generated or meaningfully altered with AI, but this disclosure is not a
+  free pass to violate our policies."
 - "For some violations, we may remove the content and issue a warning or a strike against your channel."
 - "If you get 3 strikes within 90 days, your channel may be terminated."
 
@@ -117,7 +126,7 @@ Checked: 2026-12-03
 - "you can re-apply to YPP 90 days after your suspension date."
 - Decisions: "our teams will respond within 14 days with a decision".
 
-## 9. Getting around a suspension
+## 9. Circumventing a suspension (prohibited)
 
 Source: https://support.google.com/youtube/answer/1311392
 Checked: 2026-12-03
@@ -134,17 +143,22 @@ Checked: 2026-12-03
 - From 1 February 2027, "YPP entry thresholds for new creators are changing to 8,000 qualified watch hours in
   the last 365 days, or 20M qualified Shorts views in the last 90 days" ("in addition to still needing 1k
   subscribers").
-- "If you are already in YPP, your status is not impacted by this update."
+- "If you are already in YPP, your status is not impacted by this update." This refers to the new entry
+  thresholds; the terms deadline, the activity rule and the Shorts Creator Pool rule below apply to YPP members.
 - Terms: "review and accept the updated terms in YouTube Studio by January 31, 2027." If not: "you'll stop
   earning from the associated monetization features beginning February 1, 2027."
 - Activity from 1 February 2027: a channel counts as active with 1,000 qualified watch hours in the past 365
   days, 1 million qualified Shorts views in the last 90 days, or 2 long-form videos or 5 Shorts every 90 days.
+- Channels that drop below "will now have an extended 90-day window to meet either of these requirements to stay in
+  the program". The page does not say more about what happens after that window.
 - "There are no changes to the eligibility requirements for fan funding, YouTube Creator Partnerships, or YouTube
   Shopping."
 - Shorts: "To earn each month from the Shorts Creator Pool, creators will now need to maintain 10M qualified Shorts
-  views over the last 90 days." Missing it does not remove a channel from YPP.
-- Until then the overview page (https://support.google.com/youtube/answer/72851) still lists "1,000 subscribers
-  with 4,000 qualified watch hours in the last 12 months".
+  views over the last 90 days." Missing it does not remove a channel from YPP. The section sits under the
+  changes that start on 1 February 2027.
+- Until then the overview page (https://support.google.com/youtube/answer/72851, checked 2026-12-03) still lists
+  "1,000 subscribers with 4,000 qualified watch hours in the last 12 months" or "1,000 subscribers with 10 million
+  qualified Shorts views in the last 90 days".
 - Not stated on either page: which threshold applies to an application made before 1 February 2027 but reviewed
   after it, or to a suspended channel that reapplies.
 
@@ -155,9 +169,19 @@ Checked: 2026-12-03
 
 - "Likeness detection helps creators find content on YouTube where their face appears to be altered or generated
   by AI." Creators can then review it and request removal.
-- Set up by a Channel Owner or Manager who is over 18.
+- Set up by a Channel Owner or Manager who is over 18, after verification with "a government-issued ID" and a
+  selfie video. The page names no YPP requirement.
+- Faces only for now: "the feature is only used to detect matches of an enrolled creators' face." A voice is
+  reported through the privacy complaint process.
 - "YouTube will not remove all content." Requests are weighed, "including whether the content is parody or
   satire."
+
+## Not covered yet
+
+Areas an AI creator may need that this file does not quote yet: privacy complaints for an AI copy of anyone's face
+or voice, the impersonation and misinformation Community Guidelines, advertiser-friendly guidelines (limited ads on
+single videos), copyright and Content ID, Shorts revenue sharing, and Google Ads disclosure for election ads.
+Contributions with a source link and a checked date are welcome.
 
 ## Change log
 
@@ -169,3 +193,7 @@ Checked: 2026-12-03
   2027 for new creators; updated terms due by 31 January 2027; new activity rule), from the live page.
 - 2026-12-03: full live audit. Section 5 gained automatic labels and labels that cannot be adjusted; section 10
   the Shorts Creator Pool threshold; section 11 (likeness detection) added.
+- 2026-12-03: review fixes. Section 2 gained the definition of reused content and its channel-wide effect; section
+  5 how to disclose; section 6 the full disclosure sentence; section 9 renamed; section 10 the scope of "not
+  impacted", the 90-day window to restore activity and the current Shorts entry threshold; section 11 verification
+  and the face-only scope; a not-covered list.

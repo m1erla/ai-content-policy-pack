@@ -1,7 +1,8 @@
 # X: synthetic media and creator payouts
 
-Short quotes from the X Help Center. Each section names its source and the day it was last checked against the
-live page. X's pages are the authority, not this file.
+Short quotes from the X Help Center. Text in quotation marks is X's wording; text outside them is this pack's
+summary. Each section names its source and the day it was last checked against the live page; other pages a section
+cites were checked the same day. X's pages are the authority, not this file.
 
 Last refresh: 2026-12-03
 
@@ -28,7 +29,8 @@ Source: https://help.x.com/en/rules-and-policies/authenticity
 Checked: 2026-12-03
 
 - Not allowed: "Operating multiple accounts that post substantially similar or identical content to one another".
-  Cross-posting "localized into another language is permitted".
+  Cross-posting "localized into another language is permitted". Whether automated localized cross-posting is
+  allowed is not stated (see section 6).
 - Not allowed: "repeatedly posting identical or nearly identical posts in a duplicative manner".
 - X "allows users to create and/or operate up to ten (10) accounts for different, non-duplicative purposes."
 
@@ -43,11 +45,12 @@ Checked: 2026-12-03
   expertise."
 - Not original under the programme: "Copied content", "Minimally modified content", "Aggregated content" and
   "Cross-platform reposts".
-- Content is ineligible if it "Was created or posted using automated means".
+- Content is ineligible if it "Was created or posted using automated means". The page does not define whether
+  AI-generated media or scheduled posting counts (see sections 4 and 6).
 - "Content may qualify as original under this program and still violate our intellectual property rules."
 - An account whose monetization "is currently paused due to a previous policy violation" cannot enrol.
 - Eligibility includes "at least 500,000 Home Timeline impressions from verified users in the last 90 days" and "at
-  least 500 verified followers", on a paid X plan.
+  least 500 verified followers", on a paid X plan. Section 5 adds account rules for every monetization product.
 - A rejected application gets one appeal; after that "you can reapply after 42 days".
 - "Payouts are currently processed every two weeks and the minimum payout is $30."
 
@@ -56,12 +59,14 @@ Checked: 2026-12-03
 Source: https://help.x.com/en/using-x/original-content-rewards
 Checked: 2026-12-03
 
-- X does not offer a general AI-label tool to creators in the pages this pack covers. The AI disclosure rules found
-  are about armed conflict.
-- From 3 March 2026, users who post AI video of an armed conflict "without adding a disclosure that it was made
+- None of the pages checked describe a general AI-label tool for creators. The explicit disclosure rules found
+  cover armed conflict (this section and section 5); misleading synthetic media is in section 1.
+- The Original Content Rewards page itself says "effective March 3, 2026". From then, users who post AI video of an armed conflict "without adding a disclosure that it was made
   with AI will be suspended from the Original Content Rewards Program for 90 days."
 - "Subsequent violations will result in a permanent suspension of further payments."
-- The same rule was stated for Creator Revenue Sharing before it ended.
+- The same rule was stated for Creator Revenue Sharing before it ended. Whether its earlier strikes count here is
+  not stated.
+- Section 5 widens disclosure to any AI content of armed conflict (not only video) for every monetization product.
 
 ## 5. Creator Monetization Standards
 
@@ -87,6 +92,13 @@ Checked: 2026-12-03
   operate."
 - "You may not automatically post about trending topics".
 
+## Not covered yet
+
+- The labelling rules for parody, commentary and fan accounts, and how X enforces the synthetic media policy.
+- AI intimate imagery, X Ads and political ads, copyright, the automated-account label, Community Notes, and other
+  monetization products such as Subscriptions.
+- Contributions with a source link and a checked date are welcome.
+
 ## Change log
 
 - 2026-12-03: first version.
@@ -94,3 +106,6 @@ Checked: 2026-12-03
   armed-conflict rule; section 3 gained eligibility, automation, appeal and payout lines; section 1 gained the AI
   real-person line and PCF accounts; section 2 the ten-account limit; sections 5 (Creator Monetization Standards)
   and 6 (automation, AI reply bots) added.
+- 2026-12-03: review fixes. Sections 4 and 5 cross-referenced, with the 3 March 2026 date as shown on the Original
+  Content Rewards page; unknowns marked (automated means, localized cross-posting, earlier strikes); a not-covered
+  list.
