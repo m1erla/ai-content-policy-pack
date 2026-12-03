@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     base = _git("merge-base", args.base, "HEAD").strip()
-    changed = [p for p in _git("diff", "-z", "--name-only", base, "HEAD").split("\0") if p]
+    changed = [p for p in _git("diff", "-z", "--name-only", "--no-renames", base, "HEAD").split("\0") if p]
     platform_files = [p for p in changed if p.startswith(PLATFORMS)]
     sensitive = [p for p in changed if p.startswith(SENSITIVE)]
     if sensitive:

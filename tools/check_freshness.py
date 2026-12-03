@@ -42,7 +42,9 @@ RE_PLATFORM_NAME = re.compile(r"^[a-z0-9-]+\.md$")
 # HTML tags and comments, and every Unicode format character (category Cf: zero-width,
 # soft hyphen, text-direction controls, the invisible "tag" characters).
 RE_HTML = re.compile(r"<[!/?A-Za-z]")
-RE_URL = re.compile(r"(?i)\b(?:https?|ftp)://([^/\s)\]>\"'`]+)|\bwww\.([^/\s)\]>\"'`]+)")
+RE_URL = re.compile(r"(?i)(?:\b(?:https?|ftp):)?//([^/?#\\\s)\]>\"'`]*)|\bwww\.([^/?#\\\s)\]>\"'`]+)")
+
+RE_HOST = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
 
 RE_LAST = re.compile(r"^Last refresh:\s*(\S+)\s*$", re.M)
 RE_SOURCE = re.compile(r"^Source:\s*(https://\S+)", re.M)
@@ -131,8 +133,12 @@ def check_links(path: Path, raw: str, result: Result, allowed: tuple[str, ...] |
         return
     for n, line in enumerate(raw.splitlines(), 1):
         for groups in RE_URL.findall(line):
-            host = (groups[0] or "www." + groups[1]).lower().rsplit("@", 1)[-1].split(":")[0].rstrip(".")
-            if not any(host == d or host.endswith("." + d) for d in allowed):
+            # The authority ends at / ? # or a backslash (browsers read a backslash as /). Anything odd in it
+            # (user info, a port, non-ASCII or percent-encoded characters) is refused outright.
+            host = (groups[0] or "www." + groups[1]).lower().rstrip(".")
+            if not RE_HOST.match(host):
+                result.add(path, f"line {n}: link with an unusual address '{host}': use a plain https://host/path")
+            elif not any(host == d or host.endswith("." + d) for d in allowed):
                 result.add(path, f"line {n}: link to {host}, which is not one of {path.stem}'s own sites")
 
 

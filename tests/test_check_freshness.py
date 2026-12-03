@@ -151,10 +151,20 @@ class HiddenAndLinks(unittest.TestCase):
         self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://example.com.evil.io/a")), "not one of"))
 
     def test_userinfo_trick_rejected(self):
-        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://example.com@evil.io/a")), "not one of"))
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://example.com@evil.io/a")), "unusual address"))
 
     def test_link_in_body_rejected(self):
         self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." See www.evil.io')), "not one of"))
+
+    def test_backslash_trick_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://evil.io\.example.com/a")), "not one of"))
+
+    def test_protocol_relative_link_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." [x](//evil.io/p)')), "not one of"))
+
+    def test_odd_authority_rejected(self):
+        for url in ("https://example.com:8443/a", "https://ex%61mple.com/a", "https://user@example.com/a"):
+            self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", url)), "unusual address"), url)
 
     def test_subdomain_allowed(self):
         self.assertEqual(run_on(GOOD.replace("https://example.com/a", "https://help.example.com/a")), [])
