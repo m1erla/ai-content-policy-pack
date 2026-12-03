@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Render .github/assets/banner.html to banner.png and social-preview.png with headless Chrome.
+"""Render .github/assets/banner.html to the README banners and the social preview with headless Chrome.
 
 Usage: python tools/render_assets.py [--chrome PATH]
+
+Writes banner-dark.png, banner-light.png (1280x420) and social-preview.png (1280x640).
 """
 from __future__ import annotations
 
@@ -12,7 +14,11 @@ import sys
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / ".github" / "assets"
-TARGETS = [("banner.png", "", (1280, 420)), ("social-preview.png", "?v=social", (1280, 640))]
+TARGETS = [
+    ("banner-dark.png", "", (1280, 420)),
+    ("banner-light.png", "?theme=light", (1280, 420)),
+    ("social-preview.png", "?v=social", (1280, 640)),
+]
 CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -30,7 +36,8 @@ def find_chrome(given: str | None) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--chrome")
-    chrome = find_chrome(ap.parse_args().chrome)
+    args = ap.parse_args()
+    chrome = find_chrome(args.chrome)
     page = (ASSETS / "banner.html").resolve().as_uri()
     for name, query, (w, h) in TARGETS:
         out = ASSETS / name

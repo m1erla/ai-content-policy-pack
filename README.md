@@ -1,5 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.png" alt="AI content rules, quoted and dated: YouTube, TikTok, Meta and X" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
+    <img src=".github/assets/banner-dark.png" alt="AI content rules your agent can cite: YouTube, TikTok, Meta and X, quoted from the source and dated" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -9,11 +13,11 @@
 
 <p align="center">
   <a href="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml"><img src="https://github.com/OWNER/ai-content-policy-pack/actions/workflows/check.yml/badge.svg?branch=main" alt="Freshness check"></a>
-  <img src="https://img.shields.io/badge/rules_checked-2026--12--03-6fb986" alt="Rules checked 2026-12-03">
-  <img src="https://img.shields.io/badge/platforms-4-425ffb" alt="4 platforms">
-  <img src="https://img.shields.io/badge/Claude_Code-plugin-d97757" alt="Claude Code plugin">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-090909" alt="MIT license"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-fbb313" alt="PRs welcome"></a>
+  <img src="https://img.shields.io/badge/rules_checked-2026--12--03-34d399?style=flat&labelColor=0b0f0e" alt="Rules checked 2026-12-03">
+  <img src="https://img.shields.io/badge/platforms-4-34d399?style=flat&labelColor=0b0f0e" alt="4 platforms">
+  <img src="https://img.shields.io/badge/Claude_Code-plugin-34d399?style=flat&labelColor=0b0f0e" alt="Claude Code plugin">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34d399?style=flat&labelColor=0b0f0e" alt="MIT license"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat&labelColor=0b0f0e" alt="PRs welcome"></a>
 </p>
 
 <p align="center">
@@ -110,6 +114,7 @@ Not covered yet: TikTok Creator Rewards, Instagram and Threads originality, Pint
 ## How it stays current
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#111816', 'primaryTextColor': '#f2f7f4', 'primaryBorderColor': '#34d399', 'lineColor': '#34d399', 'textColor': '#f2f7f4', 'edgeLabelBackground': '#0b0f0e', 'fontFamily': 'JetBrains Mono, monospace'}}}%%
 flowchart LR
   A[Platform page] -->|weekly refresh, real browser| B[Short quote + Source + Checked date]
   B --> C[check_freshness.py in CI]
@@ -140,7 +145,7 @@ skills/ai-content-policy/
   platforms/               youtube.md, tiktok.md, meta.md, x.md
 tools/
   check_freshness.py       source, date and quote-length checker (no dependencies)
-  render_assets.py         renders the banner images from .github/assets/banner.html
+  render_assets.py         renders the dark and light banners and the social preview
 tests/                     unittest suite for the checker
 ```
 
