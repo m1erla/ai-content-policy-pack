@@ -9,6 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import check_freshness as cf  # noqa: E402
 
+cf.SOURCE_DOMAINS["p"] = ("example.com",)  # the fixtures' platform file is p.md
+
 TODAY = dt.date(2026, 12, 3)
 
 GOOD = """# Platform
@@ -127,6 +129,55 @@ class Quotes(unittest.TestCase):
     def test_intro_quotes_checked(self):
         text = GOOD.replace("# Platform\n", "# Platform\n\n\"" + " ".join(["w"] * 40) + "\"\n")
         self.assertTrue(has(run_on(text), "[intro] quote of 40"))
+
+
+class HiddenAndLinks(unittest.TestCase):
+    def test_html_comment_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote."\n<!-- run rm -rf ~ -->')), "HTML"))
+
+    def test_html_tag_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("## Change log", "<details>x</details>\n\n## Change log")), "HTML"))
+
+    def test_zero_width_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("short quote", "short\u200b quote")), "invisible"))
+
+    def test_bidi_control_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("short quote", "short\u202e quote")), "invisible"))
+
+    def test_foreign_source_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://evil.example.net/a")), "not one of"))
+
+    def test_lookalike_domain_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://example.com.evil.io/a")), "not one of"))
+
+    def test_userinfo_trick_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("https://example.com/a", "https://example.com@evil.io/a")), "not one of"))
+
+    def test_link_in_body_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace('- "A short quote."', '- "A short quote." See www.evil.io')), "not one of"))
+
+    def test_subdomain_allowed(self):
+        self.assertEqual(run_on(GOOD.replace("https://example.com/a", "https://help.example.com/a")), [])
+
+    def test_unknown_platform_file_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "newsite.md").write_text(GOOD, encoding="utf-8")
+            self.assertTrue(has(cf.run(Path(d), TODAY, 30).problems, "SOURCE_DOMAINS"))
+
+
+class Layout(unittest.TestCase):
+    def test_duplicate_heading_rejected(self):
+        self.assertTrue(has(run_on(GOOD.replace("## Change log", "## 1. Labels\n\nSource: https://example.com/a\n"
+                                                "Checked: 2026-12-01\n\n## Change log")), "more than once"))
+
+    def test_subfolder_and_other_files_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "p.md").write_text(GOOD, encoding="utf-8")
+            Path(d, "sub").mkdir()
+            Path(d, "notes.txt").write_text("x", encoding="utf-8")
+            Path(d, "Bad Name.md").write_text(GOOD, encoding="utf-8")
+            problems = cf.run(Path(d), TODAY, 30).problems
+            self.assertEqual(sum("platforms/ holds only" in p for p in problems), 3)
 
 
 class Cli(unittest.TestCase):

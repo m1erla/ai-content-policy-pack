@@ -11,6 +11,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / ".github" / "assets"
@@ -39,12 +40,16 @@ def main() -> int:
     args = ap.parse_args()
     chrome = find_chrome(args.chrome)
     page = (ASSETS / "banner.html").resolve().as_uri()
-    for name, query, (w, h) in TARGETS:
-        out = ASSETS / name
-        subprocess.run([chrome, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
-                        f"--window-size={w},{h}", "--virtual-time-budget=4000",
-                        f"--screenshot={out}", page + query], check=True, capture_output=True)
-        print(f"wrote {out}")
+    # A throwaway profile with no extensions: the page never sees your own browser's cookies or sign-ins.
+    # It still loads Google Fonts, so review any change to banner.html before running this.
+    with tempfile.TemporaryDirectory() as profile:
+        for name, query, (w, h) in TARGETS:
+            out = ASSETS / name
+            subprocess.run([chrome, "--headless=new", f"--user-data-dir={profile}", "--disable-extensions",
+                            "--no-first-run", "--hide-scrollbars", "--force-device-scale-factor=1",
+                            f"--window-size={w},{h}", "--virtual-time-budget=4000",
+                            f"--screenshot={out}", page + query], check=True, capture_output=True)
+            print(f"wrote {out}")
     return 0
 
 

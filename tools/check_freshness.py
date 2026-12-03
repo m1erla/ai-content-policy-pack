@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the policy pack: every section has a source and a checked date, nothing is
-stale, and quotes stay short.
+stale, quotes stay short, links go only to the platform's own sites, and nothing is hidden
+from a human reviewer (HTML, comments, invisible characters).
 
 Usage:
     python tools/check_freshness.py [--max-age DAYS] [--today YYYY-MM-DD] [DIR]
@@ -17,12 +18,31 @@ import argparse
 import datetime as dt
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 DEFAULT_DIR = Path(__file__).resolve().parent.parent / "skills" / "ai-content-policy" / "platforms"
 UNDATED_SECTIONS = {"change log", "not covered yet"}
 MAX_QUOTE_WORDS = 30
+
+# Every link in a platform file must point to that platform's own sites. A new platform file
+# needs its domains added here, which is a code change the maintainer reviews.
+SOURCE_DOMAINS = {
+    "youtube": ("google.com", "youtube.com", "blog.youtube"),
+    "tiktok": ("tiktok.com",),
+    "meta": ("facebook.com", "meta.com", "fb.com", "instagram.com", "threads.com", "threads.net"),
+    "x": ("x.com", "twitter.com"),
+}
+
+ALL_DOMAINS = tuple(sorted({d for ds in SOURCE_DOMAINS.values() for d in ds}))
+RE_PLATFORM_NAME = re.compile(r"^[a-z0-9-]+\.md$")
+
+# Agents read these files as context, so nothing may be invisible on GitHub's rendered page:
+# HTML tags and comments, and every Unicode format character (category Cf: zero-width,
+# soft hyphen, text-direction controls, the invisible "tag" characters).
+RE_HTML = re.compile(r"<[!/?A-Za-z]")
+RE_URL = re.compile(r"(?i)\b(?:https?|ftp)://([^/\s)\]>\"'`]+)|\bwww\.([^/\s)\]>\"'`]+)")
 
 RE_LAST = re.compile(r"^Last refresh:\s*(\S+)\s*$", re.M)
 RE_SOURCE = re.compile(r"^Source:\s*(https://\S+)", re.M)
@@ -93,8 +113,34 @@ def check_quotes(path: Path, where: str, body: str, result: Result) -> None:
                 result.add(path, f"[{where}] quote of {words} words (max {MAX_QUOTE_WORDS}): \"{quote[:40]}...\"")
 
 
+def check_hidden(path: Path, raw: str, result: Result) -> None:
+    """Fail on content a reviewer cannot see on GitHub but an agent still reads."""
+    for n, line in enumerate(raw.splitlines(), 1):
+        hidden = next((c for c in line if unicodedata.category(c) == "Cf"), None)
+        if hidden:
+            result.add(path, f"line {n}: invisible or text-direction character U+{ord(hidden):04X}")
+        if RE_HTML.search(line):
+            result.add(path, f"line {n}: HTML tag or comment; use plain Markdown")
+
+
+def check_links(path: Path, raw: str, result: Result, allowed: tuple[str, ...] | None = None) -> None:
+    """Every link must go to the platform's own sites (or, for the skill's own docs, to any covered platform)."""
+    allowed = allowed or SOURCE_DOMAINS.get(path.stem)
+    if allowed is None:
+        result.add(path, f"no allowed domains for '{path.stem}': add them to SOURCE_DOMAINS in check_freshness.py")
+        return
+    for n, line in enumerate(raw.splitlines(), 1):
+        for groups in RE_URL.findall(line):
+            host = (groups[0] or "www." + groups[1]).lower().rsplit("@", 1)[-1].split(":")[0].rstrip(".")
+            if not any(host == d or host.endswith("." + d) for d in allowed):
+                result.add(path, f"line {n}: link to {host}, which is not one of {path.stem}'s own sites")
+
+
 def check_file(path: Path, today: dt.date, max_age: int, result: Result) -> None:
-    text = strip_fences(path.read_text(encoding="utf-8").replace("\r\n", "\n").translate(CURLY))
+    raw = path.read_text(encoding="utf-8")
+    check_hidden(path, raw, result)
+    check_links(path, raw, result)
+    text = strip_fences(raw.replace("\r\n", "\n").translate(CURLY))
     preamble, found = sections(text)
 
     last_match = RE_LAST.search(preamble)
@@ -107,6 +153,10 @@ def check_file(path: Path, today: dt.date, max_age: int, result: Result) -> None
     check_quotes(path, "intro", preamble, result)
     if not found:
         result.add(path, "no '## ' sections")
+
+    headings = [h.lower() for h, _ in found]
+    for dup in sorted({h for h in headings if headings.count(h) > 1}):
+        result.add(path, f"heading '{dup}' appears more than once")
 
     newest = None
     for heading, body in found:
@@ -137,8 +187,17 @@ def run(folder: Path, today: dt.date, max_age: int) -> Result:
     files = sorted(folder.glob("*.md"))
     if not files:
         result.problems.append(f"no platform files in {folder}")
+    for entry in sorted(folder.iterdir()) if folder.is_dir() else []:
+        if entry.is_symlink() or not entry.is_file() or not RE_PLATFORM_NAME.match(entry.name):
+            result.add(entry, "platforms/ holds only plain files named like 'name.md' (no folders, links or other files)")
     for path in files:
         check_file(path, today, max_age, result)
+    if folder.resolve() == DEFAULT_DIR:
+        # The other files agents read: SKILL.md, REFRESH.md and the repo's AGENTS.md.
+        for path in sorted(folder.parent.glob("*.md")) + [DEFAULT_DIR.parents[2] / "AGENTS.md"]:
+            raw = path.read_text(encoding="utf-8")
+            check_hidden(path, raw, result)
+            check_links(path, raw, result, ALL_DOMAINS)
     return result
 
 

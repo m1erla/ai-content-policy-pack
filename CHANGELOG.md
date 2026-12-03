@@ -15,7 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
-- Dependabot updates to the CI actions merge on their own once checks pass.
+- Dependabot patch and minor updates to the CI actions merge on their own once checks pass.
+- Security checks: links only to each platform's own sites; no HTML, comments or invisible characters in
+  anything agents read; `platforms/` holds plain `name.md` files only; the plugin may ship Markdown only (no hooks,
+  MCP servers, commands, agents or symbolic links). CI actions pinned to commit SHAs.
 
 ## [0.1.0] - 2026-12-03
 

@@ -24,6 +24,10 @@ The checker and tests need Python 3.11 or newer and nothing else.
 - CI runs the tests and the checker on Python 3.11 and 3.15, and `tools/check_pr.py`: every section you change
   needs a `Checked:` date later than before and at most 14 days old, plus a new line in the file's change log and
   in `CHANGELOG.md`. Run it yourself with `python tools/check_pr.py --base origin/main`.
+- The checker also refuses HTML, HTML comments and invisible or text-direction characters in anything an agent
+  reads, links to sites other than the platform's own, and anything in `platforms/` that is not a plain `name.md`
+  file. A test refuses plugin hooks, MCP servers, commands, agents and symbolic links: the plugin ships Markdown
+  only.
 - A pull request merges only when those checks pass and every review conversation is resolved.
 - The maintainer then opens each changed section's `Source:` link and compares the quote with the live page. A
   quote that is not on the page, a source that is not the platform's own, or wording that changes the rule's

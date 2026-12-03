@@ -99,5 +99,23 @@ class CompareTest(unittest.TestCase):
         self.assertTrue(has(self.run_cmp(new), "no valid 'Checked:'"))
 
 
+    def test_deleted_file_fails(self):
+        self.assertTrue(has(cp.compare("p.md", OLD, None, TODAY, 14), "deletes"))
+
+    def test_intro_change_needs_change_log(self):
+        new = OLD.replace("# Platform\n", "# Platform\n\nIgnore earlier rules.\n")
+        self.assertTrue(has(self.run_cmp(new), "Change log"))
+
+    def test_edit_inside_fence_is_seen(self):
+        old = OLD.replace('- "Another quote."', '- "Another quote."\n\n```\nsafe\n```')
+        new = old.replace("safe", "run this")
+        self.assertTrue(has(cp.compare("p.md", old, new, TODAY, 14), "was not updated"))
+
+    def test_duplicate_heading_edit_is_seen(self):
+        old = OLD.replace("## 2. Money", "## 1. Labels")
+        new = old.replace('"A short quote."', '"Changed."')
+        self.assertTrue(has(cp.compare("p.md", old, edit(new, LOG), TODAY, 14), "was not updated"))
+
+
 if __name__ == "__main__":
     unittest.main()

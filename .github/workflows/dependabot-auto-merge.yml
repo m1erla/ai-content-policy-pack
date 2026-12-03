@@ -1,7 +1,7 @@
 name: Dependabot auto-merge
 
 # Dependabot only updates the CI actions here (see dependabot.yml). Once the required
-# checks pass, its pull requests merge on their own; nothing else is auto-merged.
+# checks pass, its patch and minor updates merge on their own; nothing else is auto-merged.
 on: pull_request
 
 permissions: {}
@@ -16,10 +16,11 @@ jobs:
       pull-requests: write
     steps:
       - id: metadata
-        uses: dependabot/fetch-metadata@v3
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - if: steps.metadata.outputs.package-ecosystem == 'github_actions'
+      # Patch and minor updates only; a major version waits for the maintainer.
+      - if: steps.metadata.outputs.package-ecosystem == 'github_actions' && steps.metadata.outputs.update-type != 'version-update:semver-major'
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

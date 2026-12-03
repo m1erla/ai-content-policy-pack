@@ -28,9 +28,23 @@ ROOT = Path(__file__).resolve().parent.parent
 PLATFORMS = "skills/ai-content-policy/platforms/"
 
 
-def _sections(text: str) -> dict[str, str]:
-    text = cf.strip_fences(text.replace("\r\n", "\n").translate(cf.CURLY))
-    return {heading: body.strip() for heading, body in cf.sections(text)[1]}
+# Files that steer agents or CI: a change to them passes this check but is listed for the reviewer.
+SENSITIVE = ("skills/ai-content-policy/SKILL.md", "skills/ai-content-policy/REFRESH.md", "AGENTS.md",
+             ".claude-plugin/", ".github/", "tools/", "tests/")
+
+
+def _sections(text: str) -> tuple[str, dict[str, str]]:
+    """(preamble, {heading: body}) on the raw text, fences included, so no edit is invisible here.
+    A repeated heading gets a ' (2)', ' (3)' suffix instead of hiding the earlier one."""
+    preamble, found = cf.sections(text.replace("\r\n", "\n"))
+    out: dict[str, str] = {}
+    for heading, body in found:
+        key, n = heading, 1
+        while key in out:
+            n += 1
+            key = f"{heading} ({n})"
+        out[key] = body.strip()
+    return preamble.strip(), out
 
 
 def _checked(body: str) -> dt.date | None:
@@ -41,9 +55,9 @@ def _checked(body: str) -> dt.date | None:
 def compare(name: str, old: str | None, new: str | None, today: dt.date, max_days: int) -> list[str]:
     """Problems with one platform file's change (old or new is None for an added or removed file)."""
     if new is None:
-        return []
-    before, after = _sections(old or ""), _sections(new)
-    problems, touched = [], False
+        return [f"{name}: the pull request deletes this platform file; only the maintainer removes a platform"]
+    (old_intro, before), (new_intro, after) = _sections(old or ""), _sections(new)
+    problems, touched = [], old is not None and old_intro != new_intro
     for heading, body in after.items():
         if heading.lower() in cf.UNDATED_SECTIONS or before.get(heading) == body:
             continue
@@ -86,8 +100,12 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     base = _git("merge-base", args.base, "HEAD").strip()
-    changed = [p for p in _git("diff", "--name-only", base, "HEAD").splitlines()]
-    platform_files = [p for p in changed if p.startswith(PLATFORMS) and p.endswith(".md")]
+    changed = [p for p in _git("diff", "-z", "--name-only", base, "HEAD").split("\0") if p]
+    platform_files = [p for p in changed if p.startswith(PLATFORMS)]
+    sensitive = [p for p in changed if p.startswith(SENSITIVE)]
+    if sensitive:
+        print("Review by hand: this pull request changes files that steer agents or CI:")
+        print("\n".join(f"  {p}" for p in sensitive) + "\n")
 
     problems = []
     for path in platform_files:
