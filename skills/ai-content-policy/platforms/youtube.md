@@ -55,7 +55,7 @@ Checked: 2026-12-03
 
 - Covers "AI-generated personas to deliver information on sensitive topics", naming "health, legal issues,
   finances, or politics".
-- Consequence: "channels uploading this content will not be allowed to monetize".
+- Consequence:  "channels uploading this content will not be allowed to monetize".
 - Examples: an AI "doctor" giving diagnoses or remedies; "AI-generated podcast hosts offering financial guidance,
   investment tips, or wealth management advice"; "AI personas giving legal advice or interpreting laws".
 
