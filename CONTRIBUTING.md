@@ -3,7 +3,7 @@
 By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Found a rule that changed? Use the
 ["A rule changed" form](https://github.com/m1erla/ai-content-policy-pack/issues/new?template=rule-changed.yml);
 want a new platform? Use ["Add a platform or topic"](https://github.com/m1erla/ai-content-policy-pack/issues/new?template=new-platform.yml).
-The checker and tests need Python 3.9 or newer and nothing else.
+The checker and tests need Python 3.11 or newer and nothing else.
 
 1. One section per rule topic, under a `## ` heading, with these two lines:
 

@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Terminal-style README banner with dark and light variants, and a matching social preview.
+- CI on actions/checkout v7 and actions/setup-python v7; tests run on Python 3.11 and 3.15 (3.11 is now the minimum).
+- Code of Conduct points to Contributor Covenant 3.0.
+- Marketplace entry has a category and tags for catalog search.
 
 ## [0.1.0] - 2026-12-03
 

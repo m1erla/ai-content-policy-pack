@@ -17,14 +17,17 @@ concurrency:
 
 jobs:
   structure:
-    name: Tests and structure
+    name: Tests and structure (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.11", "3.15"]   # oldest supported and newest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python tools/check_freshness.py --max-age 100000
 
@@ -34,8 +37,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - run: python tools/check_freshness.py

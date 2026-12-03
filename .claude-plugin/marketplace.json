@@ -1,12 +1,27 @@
 {
   "name": "ai-content-policy-pack",
   "description": "AI content rules from YouTube, TikTok, Meta and X, quoted and dated, for coding agents.",
-  "owner": { "name": "Furkan Karakuş", "url": "https://github.com/m1erla" },
+  "owner": {
+    "name": "Furkan Karakuş",
+    "url": "https://github.com/m1erla"
+  },
   "plugins": [
     {
       "name": "ai-content-policy",
       "source": "./",
-      "description": "When AI content must be labelled, what loses monetization or reach, and what is banned, quoted from each platform's own pages with source and checked date."
+      "description": "When AI content must be labelled, what loses monetization or reach, and what is banned, quoted from each platform's own pages with source and checked date.",
+      "category": "content-policy",
+      "tags": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook",
+        "threads",
+        "x",
+        "ai-disclosure",
+        "monetization",
+        "creators"
+      ]
     }
   ]
 }
