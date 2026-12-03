@@ -28,7 +28,8 @@ The checker and tests need Python 3.11 or newer and nothing else.
   reads, links to sites other than the platform's own, and anything in `platforms/` that is not a plain `name.md`
   file. A test refuses plugin hooks, MCP servers, commands, agents and symbolic links: the plugin ships Markdown
   only.
-- A pull request merges only when those checks pass and every review conversation is resolved.
+- A pull request merges only when those checks pass, the maintainer has approved it (a new push asks for a fresh
+  approval) and every review conversation is resolved.
 - The maintainer then opens each changed section's `Source:` link and compares the quote with the live page. A
   quote that is not on the page, a source that is not the platform's own, or wording that changes the rule's
   meaning is sent back. Tooling cannot check this part, so please paste the exact sentence you quoted in the pull
