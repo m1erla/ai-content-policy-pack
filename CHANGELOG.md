@@ -14,6 +14,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- YouTube section 10: YPP entry thresholds rise to 8,000 qualified watch hours (or 20M Shorts views) for new
+  creators from 1 February 2027; updated terms due by 31 January 2027; new activity rule. Checked on the live page
+  2026-12-03.
 - `tools/check_pr.py` and a CI job: a pull request that changes a rule must re-date the section and log the change.
 - Every pull request, Dependabot's included, needs the maintainer's approval and passing checks to merge.
 - Security checks: links only to each platform's own sites; no HTML, comments or invisible characters in

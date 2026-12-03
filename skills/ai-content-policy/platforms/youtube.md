@@ -121,9 +121,31 @@ Checked: 2026-12-03
   related channels during your suspension period."
 - "Doing so could lead to termination of all channels."
 
+## 10. YPP entry thresholds and the February 2027 changes
+
+Source: https://support.google.com/youtube/answer/12843009
+Checked: 2026-12-03
+
+- From 1 February 2027, "YPP entry thresholds for new creators are changing to 8,000 qualified watch hours in
+  the last 365 days, or 20M qualified Shorts views in the last 90 days" ("in addition to still needing 1k
+  subscribers").
+- "If you are already in YPP, your status is not impacted by this update."
+- Terms: "review and accept the updated terms in YouTube Studio by January 31, 2027." If not: "you'll stop
+  earning from the associated monetization features beginning February 1, 2027."
+- Activity from 1 February 2027: a channel counts as active with 1,000 qualified watch hours in the past 365
+  days, 1 million qualified Shorts views in the last 90 days, or 2 long-form videos or 5 Shorts every 90 days.
+- "There are no changes to the eligibility requirements for fan funding, YouTube Creator Partnerships, or YouTube
+  Shopping."
+- Until then the overview page (https://support.google.com/youtube/answer/72851) still lists "1,000 subscribers
+  with 4,000 qualified watch hours in the last 12 months".
+- Not stated on either page: which threshold applies to an application made before 1 February 2027 but reviewed
+  after it, or to a suspended channel that reapplies.
+
 ## Change log
 
 - 2026-12-01: sections 6 to 9 checked through Context7 (`/websites/support_google_youtube`).
 - 2026-12-03: all sections checked against the live pages; sections 3 and 4 added (off-putting content, AI
   personas on sensitive topics); sections 6 to 9 re-quoted from the live pages (strikes, COPPA wording, appeal
   windows).
+- 2026-12-03: section 10 added (YPP entry thresholds rise to 8,000 watch hours or 20M Shorts views from 1 February
+  2027 for new creators; updated terms due by 31 January 2027; new activity rule), from the live page.

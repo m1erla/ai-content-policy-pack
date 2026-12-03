@@ -107,7 +107,7 @@ agent runs per target platform.
 
 | Platform | Labels and disclosure | Monetization and reach | Not allowed at all | Last checked |
 |---|---|---|---|---|
-| [YouTube](skills/ai-content-policy/platforms/youtube.md) | ✅ Yes (§5) | ✅ Yes: repetitive, reused, shocking, AI personas (§1 to 4) | ✅ Yes: spam, mass-production (§6) | 2026-12-03 |
+| [YouTube](skills/ai-content-policy/platforms/youtube.md) | ✅ Yes (§5) | ✅ Yes: repetitive, reused, shocking, AI personas (§1 to 4); YPP thresholds and 2027 changes (§10) | ✅ Yes: spam, mass-production (§6) | 2026-12-03 |
 | [TikTok](skills/ai-content-policy/platforms/tiktok.md) | ✅ Yes, incl. C2PA auto labels (§1, 2) | 🟡 Partial: For You only (§4) | ✅ Yes (§3) | 2026-12-03 |
 | [Meta](skills/ai-content-policy/platforms/meta.md): Facebook, Instagram, Threads | ✅ Yes (§1, 2) | 🟡 Partial: Facebook only (§3) | ⬜ Not covered | 2026-12-03 |
 | [X](skills/ai-content-policy/platforms/x.md) | 🟡 Partial: conflict video, ended programme (§4) | ✅ Yes: Original Content Rewards (§3) | ✅ Yes: misleading media (§1) | 2026-12-03 |
